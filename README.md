@@ -10,8 +10,6 @@
 
 ---
 
-# 한국어
-
 ## 소개
 
 **Mouse Moon**은 마우스 커서를 원하는 위치로 빠르게 이동시킬 수 있는 **Quick Warp (Teleport)** 기능을 제공하는 Windows 유틸리티입니다.
@@ -139,8 +137,6 @@ Shift + Ctrl + Q
 sanglim.lee@hotmail.com
 
 ---
-
-# English
 
 ## Overview
 
