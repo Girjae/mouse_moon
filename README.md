@@ -116,7 +116,20 @@ Shift + Ctrl + Q
 
 참고:
 
-프로그램 종료는 단축키가 아닌 팝업 메뉴의 **Exit**를 선택해야 합니다.
+프로그램 종료는 팝업 메뉴 또는 시스템 트레이 아이콘 우클릭 메뉴의 **Exit**를 선택한다.
+
+---
+
+## 변경 이력
+
+### v1.0.1
+
+- 시스템 트레이 상주(좌클릭 ON/OFF 토글, 우클릭 메뉴)와 Windows 자동 실행, 단일 인스턴스 실행 보장을 추가했다.
+- 작업표시줄과 Alt+Tab에서 오버레이 창을 숨기고, 작업표시줄·트레이 영역 클릭 시 노드가 생성되지 않도록 막았다.
+- 팝업 메뉴의 렌더링과 마우스 히트 테스트를 단일 레이아웃으로 통합하고, 화면 경계 클램핑과 항목 호버 하이라이트를 적용했다.
+- 창 노드 팝업에서 바탕화면 노드로 이동하지 않던 문제를 수정하고, `WARP TARGETS` 항목 직접 클릭 시 즉시 이동하도록 개선했다.
+- `Resp. Time` 설정을 실제 반응 시간(Low/Medium/High)에 연동하고, `Create Node`, `Rename Node`, 최소화 표시 `(_)` 및 DPI·멀티모니터 좌표 동기화 버그를 수정했다.
+- HUD 렌더링을 `DrawingVisual` 방식으로 전환하고, `Rename Node` 다이얼로그를 훅 콜백에서 비동기 분리해 안정성과 성능을 개선했다.
 
 ---
 
@@ -244,7 +257,20 @@ Shift + Ctrl + Q
 
 Note:
 
-To completely exit the application, use **Exit** from the popup menu.
+To completely exit the application, select **Exit** from the popup menu or the system tray icon's right-click menu.
+
+---
+
+## Release Notes
+
+### v1.0.1
+
+- Added system tray residence (left-click ON/OFF toggle, right-click menu), Windows auto-start option, and single-instance enforcement.
+- Hid the overlay window from the taskbar and Alt+Tab, and prevented node creation when clicking on the taskbar or system tray.
+- Unified popup menu rendering and mouse hit-testing into a single layout with screen-edge clamping and item hover highlighting.
+- Fixed an issue where warping from a window node to a desktop node failed, and added immediate warp on clicking a `WARP TARGETS` item.
+- Connected `Resp. Time` (Low/Medium/High) to actual dwell delay and fixed bugs in `Create Node`, `Rename Node`, minimized `(_)` display, and DPI/multi-monitor coordinate syncing.
+- Switched HUD rendering to `DrawingVisual` and moved the `Rename Node` dialog off the mouse hook callback for better performance and stability.
 
 ---
 

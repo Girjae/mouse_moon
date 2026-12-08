@@ -1,8 +1,22 @@
+# Initialization 
 # git init
 # git add .
 # git commit -m "Initial release"
 # git remote add origin https://github.com/Girjae/mouse_moon.git
 # git branch -M main
 # git push -u origin main
+#
+# Push CI after initialization
+# git add .
+# git commit -m "Update README"
+# git push origin main
+#
+# Upload the zip file
+# Visit https://github.com/Girjae/mouse_moon
+# Click Releases on the right pane > Click Create a new release button
+# Enter tag (e.g., v1.0.0.0) and then select Create new tag
+# Enter release title (e.g., mouse_moon v1.0.0.0)
+# Drag the zip file on to Attach binaries by dropping them here... section in lower area. 
+# Click Publish release button
 
 release/
