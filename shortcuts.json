@@ -1,0 +1,105 @@
+{
+  "apps": [
+    {
+      "name": "Visual Studio",
+      "processes": [ "devenv" ],
+      "shortcuts": [
+        { "label": "Build Solution", "keys": "Ctrl+Shift+B" },
+        { "label": "Start Debugging", "keys": "F5" },
+        { "label": "Start Without Debugging", "keys": "Ctrl+F5" },
+        { "label": "Stop Debugging", "keys": "Shift+F5" },
+        { "label": "Save All", "keys": "Ctrl+Shift+S" },
+        { "label": "Go To Definition", "keys": "F12" },
+        { "label": "Find in Files", "keys": "Ctrl+Shift+F" },
+        { "label": "Quick Actions", "keys": "Ctrl+." }
+      ]
+    },
+    {
+      "name": "VS Code",
+      "processes": [ "Code" ],
+      "shortcuts": [
+        { "label": "Command Palette", "keys": "Ctrl+Shift+P" },
+        { "label": "Quick Open", "keys": "Ctrl+P" },
+        { "label": "Toggle Terminal", "keys": "Ctrl+`" },
+        { "label": "Find in Files", "keys": "Ctrl+Shift+F" },
+        { "label": "Format Document", "keys": "Shift+Alt+F" },
+        { "label": "Toggle Line Comment", "keys": "Ctrl+/" }
+      ]
+    },
+    {
+      "name": "Browser",
+      "processes": [ "chrome", "msedge", "whale", "firefox" ],
+      "shortcuts": [
+        { "label": "New Tab", "keys": "Ctrl+T" },
+        { "label": "Close Tab", "keys": "Ctrl+W" },
+        { "label": "Reopen Closed Tab", "keys": "Ctrl+Shift+T" },
+        { "label": "Hard Reload", "keys": "Ctrl+Shift+R" },
+        { "label": "Focus Address Bar", "keys": "Ctrl+L" },
+        { "label": "DevTools", "keys": "F12" },
+        { "label": "Print", "keys": "Ctrl+P" }
+      ]
+    },
+    {
+      "name": "Excel",
+      "processes": [ "EXCEL" ],
+      "shortcuts": [
+        { "label": "Toggle Filter", "keys": "Ctrl+Shift+L" },
+        { "label": "Format Cells", "keys": "Ctrl+1" },
+        { "label": "Find & Replace", "keys": "Ctrl+H" },
+        { "label": "Show Formulas", "keys": "Ctrl+`" },
+        { "label": "Print", "keys": "Ctrl+P" }
+      ]
+    },
+    {
+      "name": "Word",
+      "processes": [ "WINWORD" ],
+      "shortcuts": [
+        { "label": "Bold", "keys": "Ctrl+B" },
+        { "label": "Find & Replace", "keys": "Ctrl+H" },
+        { "label": "Font Dialog", "keys": "Ctrl+D" },
+        { "label": "Print", "keys": "Ctrl+P" }
+      ]
+    },
+    {
+      "name": "PowerPoint",
+      "processes": [ "POWERPNT" ],
+      "shortcuts": [
+        { "label": "Slide Show (From Start)", "keys": "F5" },
+        { "label": "Slide Show (Current)", "keys": "Shift+F5" },
+        { "label": "New Slide", "keys": "Ctrl+M" },
+        { "label": "Duplicate Slide", "keys": "Ctrl+D" }
+      ]
+    },
+    {
+      "name": "HWP",
+      "processes": [ "Hwp", "HwpViewer" ],
+      "shortcuts": [
+        { "label": "Print", "keys": "Alt+P" },
+        { "label": "Find & Replace", "keys": "Ctrl+H" },
+        { "label": "Paragraph Format", "keys": "Alt+T" },
+        { "label": "Char Format", "keys": "Alt+L" }
+      ]
+    },
+    {
+      "name": "Explorer",
+      "processes": [ "explorer" ],
+      "shortcuts": [
+        { "label": "New Folder", "keys": "Ctrl+Shift+N" },
+        { "label": "Rename", "keys": "F2" },
+        { "label": "Focus Address Bar", "keys": "Alt+D" },
+        { "label": "Properties", "keys": "Alt+Enter" }
+      ]
+    },
+    {
+      "name": "Notepad",
+      "processes": [ "notepad" ],
+      "shortcuts": [
+        { "label": "New Tab", "keys": "Ctrl+N" },
+        { "label": "Save As", "keys": "Ctrl+Shift+S" },
+        { "label": "Replace", "keys": "Ctrl+H" },
+        { "label": "Print", "keys": "Ctrl+P" }
+      ]
+    }
+  ]
+}
+

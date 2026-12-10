@@ -122,6 +122,15 @@ Shift + Ctrl + Q
 
 ## 변경 이력
 
+### v1.1.0
+
+- `SYSTEM SETTINGS` 첫 항목에 `Macro mgmt`를 추가해 이름 있는 매크로를 생성·삭제(`New`/`Delete`)하고, 마우스(`Left/Double/Right Click`, `Move Only`)와 키보드(`Key Combo`) 제스처를 복수 스텝으로 조합할 수 있게 했다.
+- `Steps` 목록은 빈칸 클릭으로 스텝을 추가하고 선택 항목 위의 플로팅 버튼(`▲`/`▼`/`✕`)으로 이동·삭제하도록 구성했으며, 여러 앱의 노드를 하나의 매크로 체인으로 연결할 수 있게 했다.
+- 팝업 메뉴의 `MACROS` 섹션에서 호버로 대상 노드와 경로(`1 → 2 → 3`)를 미리 보고 좌클릭으로 실행하며, 실행 중 `ESC` 키로 즉시 중단하도록 구현했다.
+- 매크로 완료 후 복귀 정책(`Smart Return`/`Stay`/`Always Return`)을 추가해 MFC 창·프린트 창 등 새 다이얼로그가 감지되면 중앙으로 이동하고, 없으면 기존 창과 작업 위치로 복귀하도록 했다.
+- 대상 노드의 앱을 자동 감지해 `Key Combo` 단축키 프리셋을 제안하도록 추가했고, 필수 공용 단축키만 내장한 채 주요 앱 단축키는 실행 파일 옆의 `shortcuts.json`에서 로드하도록 분리했다.
+- 마우스 버튼 누름 중 팝업 오픈을 차단하고, 브랜치 히트 반경 축소·커서 속도 필터·진입 체류 시간 및 원형 로딩 링을 적용해 커서를 빠르게 지나칠 때의 팝업 오발을 줄였다.
+
 ### v1.0.1
 
 - 시스템 트레이 상주(좌클릭 ON/OFF 토글, 우클릭 메뉴)와 Windows 자동 실행, 단일 인스턴스 실행 보장을 추가했다.
@@ -262,6 +271,15 @@ To completely exit the application, select **Exit** from the popup menu or the s
 ---
 
 ## Release Notes
+
+### v1.1.0
+
+- Added `Macro mgmt` as the first item in `SYSTEM SETTINGS` to create/delete named macros (`New`/`Delete`) and combine multiple mouse (`Left/Double/Right Click`, `Move Only`) and keyboard (`Key Combo`) steps across nodes.
+- Designed the `Steps` list with click-empty-area to add steps and floating row buttons (`▲`/`▼`/`✕`) for reordering and deletion.
+- Added a `MACROS` section to the popup menu with hover path preview (`1 → 2 → 3`), left-click execution, and immediate `ESC` emergency cancel.
+- Added post-macro return policies (`Smart Return`/`Stay`/`Always Return`) with dialog detection (including MFC and classic/modern Print dialogs) to focus detected dialogs or return to the origin cursor position.
+- Added automatic target-app shortcut presets for `Key Combo`, keeping only essential common shortcuts built-in while loading app-specific presets from `shortcuts.json` next to the executable.
+- Prevented accidental popup triggers while dragging or swiftly passing over branch nodes by blocking hover during mouse button press and adding a reduced hit radius, cursor speed filter, open dwell, and progress ring feedback.
 
 ### v1.0.1
 
