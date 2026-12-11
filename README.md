@@ -14,7 +14,7 @@
 
 **Mouse Moon**은 마우스 커서를 원하는 위치로 빠르게 이동시킬 수 있는 **Quick Warp (Teleport)** 기능을 제공하는 Windows 유틸리티입니다.
 
-사용자가 바탕화면 또는 활성화된 윈도우를 클릭하면 해당 위치에 **Regional Node** (이후 노드)가 생성됩니다.
+사용자가 바탕화면 또는 원하는 윈도우 위에서 `Ctrl + Shift + 좌클릭`하면 해당 위치에 **Regional Node** (이후 노드)가 생성됩니다.
 
 각 노드는 하나의 **Branch Node** (이후 브랜치 노드)를 가집니다.
 
@@ -27,6 +27,8 @@
 ## 주요 기능
 
 - Quick Warp (마우스 순간 이동)
+- Node Macro (다중 마우스/키보드 스텝 매크로 및 스마트 다이얼로그 감지·복귀)
+- 시스템 트레이 상주, 키보드 팝업 제어 및 Windows 자동 실행
 
 ---
 
@@ -34,93 +36,94 @@
 
 ### 1. 노드 생성
 
-사용자가 바탕화면 또는 활성화된 윈도우를 클릭하면 해당 위치에 노드가 생성됩니다.
+바탕화면 또는 원하는 윈도우 위에서 `Ctrl + Shift + 좌클릭`하면 해당 위치에 노드가 생성된다. 하나의 윈도우에도 여러 개의 노드를 자유롭게 생성할 수 있다.
 
 ### 2. 노드 이동
 
-생성된 노드는 드래그하여 원하는 위치로 이동할 수 있습니다.
+생성된 노드는 드래그하여 원하는 위치로 이동할 수 있다.
 
 ### 3. 메뉴 표시
 
-커서를 Node 또는 브랜치 노드 위에 위치시키면 팝업 메뉴가 표시됩니다.
+커서를 Node 또는 브랜치 노드 위에 잠시 멈추거나 `Ctrl + Shift + M`을 누르면 팝업 메뉴가 표시된다.
 
 ### 4. 메뉴 구성
 
-팝업 메뉴는 다음 두 개의 영역으로 구성됩니다.
+팝업 메뉴는 다음 영역으로 구성된다.
 
-- Node List
-- Settings
+- WARP TARGETS (노드 목록)
+- MACROS (등록된 매크로가 있을 때 표시)
+- SYSTEM SETTINGS
 
 ---
 
 ## Node List
 
-Node List의 특정 항목 위에 커서를 일정 시간 동안 위치시키면 커서가 해당 노드 위치로 순간 이동합니다.
+WARP TARGETS의 특정 항목 위에 커서를 일정 시간 동안 위치시키거나 좌클릭(또는 `Enter`)하면 커서가 해당 노드 위치로 순간 이동한다.
 
 ---
 
 ## Settings
 
-### Create Node
+### Macro mgmt
 
-기본적으로 하나의 윈도우에는 하나의 노드만 생성됩니다.
-
-단, 바탕화면에는 여러 개의 노드를 생성할 수 있습니다.
-
-Create Node는 현재 윈도우에 추가 노드를 생성합니다.
+이름 있는 매크로를 생성·편집·삭제한다. 마우스 클릭/이동과 키보드 단축키(`shortcuts.json` 프리셋 포함)를 복수 스텝으로 조합할 수 있다.
 
 ### Delete Node
 
-선택된 노드를 삭제합니다.
+선택된 노드를 삭제한다. (`Ctrl + Shift + M`으로 연결된 노드 없이 팝업을 연 경우 비활성화된다.)
 
 ### Rename Node
 
-선택된 노드의 이름을 변경합니다.
+선택된 노드의 이름을 변경한다.
 
 ### Delete All Nodes
 
-모든 노드를 삭제합니다.
-
-### Allow Creation
-
-윈도우 클릭 시 노드를 생성할지 여부를 설정합니다.
+모든 노드를 삭제한다.
 
 ### Resp. Time
 
-Node List 항목 위에 커서를 위치했을 때 Quick Warp가 실행되기까지의 반응 시간을 설정합니다.
+WARP TARGETS 항목 위에 커서를 위치했을 때 Quick Warp가 실행되기까지의 반응 시간(`Low` / `Medium` / `High`)을 설정한다.
 
 ### Satellite
 
-Quick Warp 동작 방식을 설정합니다.
+Quick Warp 동작 방식을 설정한다.
 
-- ON: 브랜치 노드 위치로 이동
+- ON: 브랜치 노드(마지막 작업 커서) 위치로 이동
 - OFF: 노드 기본 위치로 이동
 
 ### Ghost Line
 
-노드와 브랜치 노드를 연결하는 선의 표시 여부를 설정합니다.
+노드와 브랜치 노드를 연결하는 선의 표시 여부를 설정한다(기본값: `OFF`).
 
 ### Exit
 
-Mouse Moon을 종료합니다.
+Mouse Moon을 종료한다.
 
 ---
 
 ## 단축키
 
-### Quick Warp 활성화/비활성화
-
-```text
-Shift + Ctrl + Q
-```
+- `Ctrl + Shift + Q`: Quick Warp 활성화/비활성화
+- `Ctrl + Shift + 좌클릭`: 커서 위치에 노드 생성
+- `Ctrl + Shift + M`: 현재 커서 위치에 팝업 메뉴 표시
+- 팝업 메뉴 내 `↑` / `↓`: 항목 선택 이동
+- 팝업 메뉴 내 `←` / `→`: 설정 값 변경 (`Resp. Time`, `Satellite`, `Ghost Line`)
+- 팝업 메뉴 내 `Enter` / `ESC`: 선택 항목 실행 / 팝업 닫기 (매크로 실행 중 `ESC`는 비상 정지)
 
 참고:
 
-프로그램 종료는 팝업 메뉴 또는 시스템 트레이 아이콘 우클릭 메뉴의 **Exit**를 선택한다.
+프로그램 종료는 팝업 메뉴 또는 시스템 트레이 아이콘 우클릭 메뉴의 **Exit**를 선택한다. 관리자 권한으로 실행된 앱 위에서 사용하려면 트레이 메뉴의 **Restart as Admin**을 선택한다.
 
 ---
 
 ## 변경 이력
+
+### v1.1.1
+
+- 노드 생성 방식을 `Ctrl + Shift + 좌클릭`으로 변경하고 윈도우당 1개 노드 제한을 해제했으며, `Create Node`와 `Allow Creation` 메뉴를 제거했다.
+- 키보드 팝업 제어(`Ctrl + Shift + M` 표시, `↑`/`↓` 선택, `←`/`→` 값 변경, `Enter` 실행, `ESC` 해제)를 추가했다.
+- 연결된 노드가 없는 창에서 `Ctrl + Shift + M`으로 팝업을 열 때도 표시되도록 하고 `Delete Node` 등 노드 전용 항목을 비활성화했으며, `Ghost Line` 기본값을 `OFF`로 변경했다.
+- 관리자 권한 앱 위에서도 동작하도록 트레이 메뉴에 `Restart as Admin`(승격 실행 시 `Running as Admin` 표시)과 안전한 뮤텍스 인수인계를 추가했다.
 
 ### v1.1.0
 
@@ -164,7 +167,7 @@ sanglim.lee@hotmail.com
 
 **Mouse Moon** is a Windows utility that provides a **Quick Warp (Teleport)** feature for instantly moving the mouse cursor to frequently accessed locations.
 
-When the user clicks on the desktop or an active window, Mouse Moon creates a **Regional Node** at that location.
+When the user presses `Ctrl + Shift + Left Click` on the desktop or any window, Mouse Moon creates a **Regional Node** at that location.
 
 Each Regional Node owns a **Branch Node**.
 
@@ -177,6 +180,8 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 ## Features
 
 - Quick Warp (Cursor Teleportation)
+- Node Macro (Multi-step mouse/keyboard macros with smart dialog detection and return)
+- System tray residence, keyboard popup control, and Windows auto-start
 
 ---
 
@@ -184,7 +189,7 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 
 ### 1. Create a Node
 
-Click on the desktop or an active window to create a node at the selected location.
+Press `Ctrl + Shift + Left Click` on the desktop or any window to create a node at the cursor location. Multiple nodes can be freely created in the same window.
 
 ### 2. Move a Node
 
@@ -192,36 +197,33 @@ Nodes can be repositioned by dragging them.
 
 ### 3. Open the Popup Menu
 
-Hover the cursor over a Node or Branch Node to display the popup menu.
+Pause the cursor over a Node or Branch Node, or press `Ctrl + Shift + M` to display the popup menu.
 
 ### 4. Menu Structure
 
-The popup menu consists of two sections:
+The popup menu consists of the following sections:
 
-- Node List
-- Settings
+- WARP TARGETS (Node List)
+- MACROS (shown when macros are registered)
+- SYSTEM SETTINGS
 
 ---
 
 ## Node List
 
-Hover over a node item in the Node List. After the configured response time, the cursor is instantly teleported to the selected node.
+Hover over a node item in WARP TARGETS for the configured response time, or left-click (or press `Enter`) to instantly teleport the cursor to the selected node.
 
 ---
 
 ## Settings Menu
 
-### Create Node
+### Macro mgmt
 
-By default, each window contains only one node.
-
-Desktop nodes may exist in multiple locations.
-
-Create Node adds an additional node to the current window.
+Creates, edits, and deletes named macros combining multiple mouse and keyboard steps (including app-specific `shortcuts.json` presets).
 
 ### Delete Node
 
-Deletes the selected node.
+Deletes the selected node. (Disabled when opening the popup via `Ctrl + Shift + M` with no bound node.)
 
 ### Rename Node
 
@@ -231,24 +233,20 @@ Renames the selected node.
 
 Deletes all nodes.
 
-### Allow Creation
-
-Enables or disables automatic node creation when clicking within windows.
-
 ### Resp. Time
 
-Configures the delay before Quick Warp is activated.
+Configures the dwell delay (`Low` / `Medium` / `High`) before Quick Warp is activated.
 
 ### Satellite
 
 Configures the destination of Quick Warp.
 
-- ON: Teleport to the Branch Node position.
+- ON: Teleport to the Branch Node (last cursor) position.
 - OFF: Teleport to the Regional Node's original position.
 
 ### Ghost Line
 
-Shows or hides the connection line between a Regional Node and its Branch Node.
+Shows or hides the connection line between a Regional Node and its Branch Node (default: `OFF`).
 
 ### Exit
 
@@ -256,21 +254,29 @@ Closes Mouse Moon.
 
 ---
 
-## Keyboard Shortcut
+## Keyboard Shortcuts
 
-### Enable / Disable Quick Warp
-
-```text
-Shift + Ctrl + Q
-```
+- `Ctrl + Shift + Q`: Enable / disable Quick Warp
+- `Ctrl + Shift + Left Click`: Create a regional node at cursor
+- `Ctrl + Shift + M`: Open popup menu at current cursor
+- `Up` / `Down` in popup: Navigate menu items
+- `Left` / `Right` in popup: Adjust setting values (`Resp. Time`, `Satellite`, `Ghost Line`)
+- `Enter` / `ESC` in popup: Execute selected item / close popup (`ESC` also cancels a running macro)
 
 Note:
 
-To completely exit the application, select **Exit** from the popup menu or the system tray icon's right-click menu.
+To completely exit the application, select **Exit** from the popup menu or the system tray icon's right-click menu. To interact with elevated (Administrator) applications, select **Restart as Admin** from the system tray menu.
 
 ---
 
 ## Release Notes
+
+### v1.1.1
+
+- Changed node creation to `Ctrl + Shift + Left Click`, removed the single-node-per-window restriction, and removed `Create Node` and `Allow Creation` menu items.
+- Added keyboard popup navigation (`Ctrl + Shift + M` open, `Up`/`Down` select, `Left`/`Right` change values, `Enter` execute, `ESC` dismiss).
+- Allowed opening the popup via `Ctrl + Shift + M` even with no bound node while disabling node-specific actions such as `Delete Node`, and set `Ghost Line` default to `OFF`.
+- Added `Restart as Admin` to the system tray menu (showing `Running as Admin` when elevated) with safe single-instance mutex handoff for working over elevated windows.
 
 ### v1.1.0
 
