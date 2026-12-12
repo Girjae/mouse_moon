@@ -26,8 +26,9 @@
 
 ## 주요 기능
 
-- Quick Warp (마우스 순간 이동)
-- Node Macro (다중 마우스/키보드 스텝 매크로 및 스마트 다이얼로그 감지·복귀)
+- Quick Warp (마우스 순간 이동 및 노드 직접 클릭 창 활성화)
+- Node Macro (다중 마우스/키보드 스텝, 인터랙티브 `Wait For` 대기 및 스마트 다이얼로그 감지·복귀)
+- 영구 노드 프로필 저장/열기, 앱 재실행 및 독립 서브 창 자동 복원(`DORMANT` 동적 바인딩)
 - 시스템 트레이 상주, 키보드 팝업 제어 및 Windows 자동 실행
 
 ---
@@ -66,7 +67,7 @@ WARP TARGETS의 특정 항목 위에 커서를 일정 시간 동안 위치시키
 
 ### Macro mgmt
 
-이름 있는 매크로를 생성·편집·삭제한다. 마우스 클릭/이동과 키보드 단축키(`shortcuts.json` 프리셋 포함)를 복수 스텝으로 조합할 수 있다.
+이름 있는 매크로를 생성·편집·삭제한다. 마우스 클릭/이동, 키보드 단축키(`shortcuts.json` 프리셋 포함), 인터랙티브 `Wait For`(`Dialog Close`, `Click (L/R)`, `Left Click`, `Enter Key`, `Drag Drop (Selection)`) 및 예약된 대기(`Standby`) 노드를 복수 스텝으로 조합할 수 있다.
 
 ### Delete Node
 
@@ -91,6 +92,14 @@ Quick Warp 동작 방식을 설정한다.
 - ON: 브랜치 노드(마지막 작업 커서) 위치로 이동
 - OFF: 노드 기본 위치로 이동
 
+### Node (Temp / Perm)
+
+노드의 영구 저장 및 자동 복원 성격을 3단계로 전환한다.
+
+- `Temp`: 임시 노드(창 종료 시 삭제, 프로필 저장 제외)
+- `Perm (App)`: 영구 노드·앱 공통(`process + class` 기준, MS Word 등 문서 제목이 바뀌어도 자동 복원)
+- `Perm (Title)`: 영구 노드·창 제목 일치(`캡션` 다이얼로그 등 독립 서브 창이나 특정 창에 자동 복원)
+
 ### Ghost Line
 
 노드와 브랜치 노드를 연결하는 선의 표시 여부를 설정한다(기본값: `OFF`).
@@ -107,16 +116,26 @@ Mouse Moon을 종료한다.
 - `Ctrl + Shift + 좌클릭`: 커서 위치에 노드 생성
 - `Ctrl + Shift + M`: 현재 커서 위치에 팝업 메뉴 표시
 - 팝업 메뉴 내 `↑` / `↓`: 항목 선택 이동
-- 팝업 메뉴 내 `←` / `→`: 설정 값 변경 (`Resp. Time`, `Satellite`, `Ghost Line`)
+- 팝업 메뉴 내 `←` / `→`: 설정 값 변경 (`Resp. Time`, `Satellite`, `Node`, `Ghost Line`)
 - 팝업 메뉴 내 `Enter` / `ESC`: 선택 항목 실행 / 팝업 닫기 (매크로 실행 중 `ESC`는 비상 정지)
 
 참고:
 
-프로그램 종료는 팝업 메뉴 또는 시스템 트레이 아이콘 우클릭 메뉴의 **Exit**를 선택한다. 관리자 권한으로 실행된 앱 위에서 사용하려면 트레이 메뉴의 **Restart as Admin**을 선택한다.
+프로그램 종료는 팝업 메뉴 또는 시스템 트레이 아이콘 우클릭 메뉴의 **Exit**를 선택한다. 프로필 저장/열기는 트레이 메뉴의 **Save Profile**, **Save Profile As...**, **Load Profile...** 을 사용하며, 관리자 권한으로 실행된 앱 위에서 사용하려면 **Restart as Admin**을 선택한다.
 
 ---
 
 ## 변경 이력
+
+### v1.1.2
+
+- `Ctrl + Shift + M`으로 팝업을 열 때 커서가 노드 위에 선택되지 않은 상태라면 단일 노드라도 `WARP TARGETS`에 표시되도록 수정했다.
+- MS Word 등 타 앱 위에서 `Rename Node`와 `Macro mgmt` 창을 열 때 키보드 포커스가 팝업 창으로 확실히 넘어오도록 보강했다.
+- 매크로 스텝의 `Wait For`에 인터랙티브 대기 5종(`Dialog Close`, `Click (L/R)`, `Left Click`, `Enter Key`, `Drag Drop (Selection)`)과 커서 옆 대기 상태 HUD 배지를 추가했다.
+- 매크로 복귀 시 출발 창이 겹친 다른 창 아래에 있으면 최상단으로 활성화하도록 개선했고, 지역 노드나 브랜치 노드를 직접 클릭하면 해당 창을 활성화하고 노드 위치로 이동하도록 추가했다.
+- 팝업 메뉴에 3단계 영구/임시 노드 전환(`Temp` / `Perm (App)` / `Perm (Title)`)을 추가하고, 트레이 메뉴의 프로필 저장/열기(`Save Profile`, `Save Profile As...`, `Load Profile...`) 및 시작 시 마지막 프로필 자동 복원을 구현했다.
+- 팝업 메뉴의 설정 항목 위에 마우스를 호버한 상태에서도 `←`/`→` 키로 값(`Node`, `Resp. Time`, `Satellite`, `Ghost Line`)을 즉시 변경할 수 있도록 개선했다.
+- 영구 노드의 창이 닫혀도 `DORMANT`(대기) 상태로 유지해 앱 재실행(MS Word 등)이나 독립 서브 창 출현 시 DPI 100% 모서리 앵커 기준으로 자동 복원되도록 했으며, 미실행 메인 창 매크로는 비활성화하고 예약된 서브 창(`Sub · Standby`) 스텝은 창 출현 대기 후 자동 바인딩 실행하도록 연동했다.
 
 ### v1.1.1
 
@@ -179,8 +198,9 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 
 ## Features
 
-- Quick Warp (Cursor Teleportation)
-- Node Macro (Multi-step mouse/keyboard macros with smart dialog detection and return)
+- Quick Warp (Cursor Teleportation & Direct Node Click Window Activation)
+- Node Macro (Multi-step mouse/keyboard macros with interactive `Wait For` pauses and smart dialog detection/return)
+- Permanent node profiles (Save/Load & automatic restoration for relaunched apps and scheduled sub-windows)
 - System tray residence, keyboard popup control, and Windows auto-start
 
 ---
@@ -219,7 +239,7 @@ Hover over a node item in WARP TARGETS for the configured response time, or left
 
 ### Macro mgmt
 
-Creates, edits, and deletes named macros combining multiple mouse and keyboard steps (including app-specific `shortcuts.json` presets).
+Creates, edits, and deletes named macros combining multiple mouse and keyboard steps (including app-specific `shortcuts.json` presets), interactive `Wait For` triggers (`Dialog Close`, `Click (L/R)`, `Left Click`, `Enter Key`, `Drag Drop (Selection)`), and standby sub-window nodes.
 
 ### Delete Node
 
@@ -244,6 +264,14 @@ Configures the destination of Quick Warp.
 - ON: Teleport to the Branch Node (last cursor) position.
 - OFF: Teleport to the Regional Node's original position.
 
+### Node (Temp / Perm)
+
+Cycles a node's persistence and auto-restore behavior across three modes.
+
+- `Temp`: Temporary node (removed when its window closes; excluded from profiles).
+- `Perm (App)`: Permanent app-wide node (matches `process + class` regardless of document title, e.g., MS Word main window).
+- `Perm (Title)`: Permanent title-matched node (restores on matching independent sub-windows/dialogs or specific titled windows).
+
 ### Ghost Line
 
 Shows or hides the connection line between a Regional Node and its Branch Node (default: `OFF`).
@@ -260,16 +288,26 @@ Closes Mouse Moon.
 - `Ctrl + Shift + Left Click`: Create a regional node at cursor
 - `Ctrl + Shift + M`: Open popup menu at current cursor
 - `Up` / `Down` in popup: Navigate menu items
-- `Left` / `Right` in popup: Adjust setting values (`Resp. Time`, `Satellite`, `Ghost Line`)
+- `Left` / `Right` in popup: Adjust setting values (`Resp. Time`, `Satellite`, `Node`, `Ghost Line`)
 - `Enter` / `ESC` in popup: Execute selected item / close popup (`ESC` also cancels a running macro)
 
 Note:
 
-To completely exit the application, select **Exit** from the popup menu or the system tray icon's right-click menu. To interact with elevated (Administrator) applications, select **Restart as Admin** from the system tray menu.
+To completely exit the application, select **Exit** from the popup menu or the system tray icon's right-click menu. Use **Save Profile**, **Save Profile As...**, and **Load Profile...** from the tray menu to manage profiles. To interact with elevated (Administrator) applications, select **Restart as Admin** from the system tray menu.
 
 ---
 
 ## Release Notes
+
+### v1.1.2
+
+- Fixed `Ctrl + Shift + M` popup so an unselected single node still appears under `WARP TARGETS`.
+- Ensured modal dialogs (`Rename Node` and `Macro mgmt`) reliably acquire foreground keyboard focus when opened over applications such as MS Word.
+- Added 5 interactive `Wait For` triggers (`Dialog Close`, `Click (L/R)`, `Left Click`, `Enter Key`, `Drag Drop (Selection)`) to macro steps along with a cursor-adjacent waiting status HUD badge.
+- Improved macro return to reliably activate the origin window when occluded behind another overlapping window, and added direct click on a regional or branch node to activate its window and move to the node.
+- Added 3-state node persistence toggling (`Temp` / `Perm (App)` / `Perm (Title)`) to the popup menu, atomic JSON profile Save/Load in the system tray (`Save Profile`, `Save Profile As...`, `Load Profile...`), and automatic last-profile restoration on startup.
+- Enabled `Left`/`Right` arrow keys to immediately adjust setting values (`Node`, `Resp. Time`, `Satellite`, `Ghost Line`) while hovering an item with the mouse in the popup menu.
+- Added `DORMANT` standby lifecycle with DPI-100% edge-anchored coordinate restoration so permanent nodes automatically rebind when apps (such as MS Word) relaunch or independent sub-windows/dialogs open, disabling macros with closed main windows while dynamically waiting and binding scheduled `Sub · Standby` steps during execution.
 
 ### v1.1.1
 
