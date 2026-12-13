@@ -145,7 +145,7 @@ Mouse Moon을 종료한다.
 - 매크로 스텝의 사용자 입력 대기 시 AI 클라이언트가 화면 상단에 멀티라인 안내 메시지를 표시하고 스텝 완료 시 자동 숨김 처리하는 `show_hud_message` 기능과, 클라이언트 연동 자료(`ai_client/mcp_client_config.example.json`, `ai_client/SKILL.md`)를 추가했다.
 - 전역 훅을 블로킹하지 않는 비동기 파일 로거(실행 폴더 `logs\` 우선·`%LocalAppData%\MouseMoon\logs\` 폴백, 5 MB 초과 시 `_1`/`_2` 롤링, 7일 보관 자동 정리)와 트레이 `Debug Log: ON/OFF` 토글을 추가했다.
 
-### v1.1.2
+### v1.1.2 (Latest)
 
 - `Ctrl + Shift + M`으로 팝업을 열 때 커서가 노드 위에 선택되지 않은 상태라면 단일 노드라도 `WARP TARGETS`에 표시되도록 수정했다.
 - MS Word 등 타 앱 위에서 `Rename Node`와 `Macro mgmt` 창을 열 때 키보드 포커스가 팝업 창으로 확실히 넘어오도록 보강했다.
@@ -184,7 +184,11 @@ Mouse Moon을 종료한다.
 
 ## 라이선스
 
-무료 (Freeware)
+- **개인 및 비영리 기관**: 무료 (비상업적 개인 사용, 교육·연구·비영리 목적)
+- **영리 기관 (기업·법인 등)**: 유료 (상업적 업무 환경에서의 사용 및 사내 배포 시 별도 상업용 라이선스 필요)
+
+영리 기관 도입, 상업용 라이선스 및 맞춤 기능 문의는 아래 이메일로 연락해 주세요.  
+무단 재배포 및 상업적 재판매는 금지됩니다.
 
 ---
 
@@ -335,7 +339,7 @@ To completely exit the application, select **Exit** from the popup menu or the s
 - Added `show_hud_message` so AI clients can display multi-line on-screen guidance banners during interactive user-input `Wait For` macro steps (with automatic dismissal upon step completion), along with AI client integration assets (`ai_client/mcp_client_config.example.json`, `ai_client/SKILL.md`).
 - Added a non-blocking asynchronous file logger (`logs\` beside the executable with `%LocalAppData%\MouseMoon\logs\` fallback, 5 MB `_1`/`_2` rolling, and 7-day automatic cleanup) with a tray **Debug Log: ON/OFF** toggle.
 
-### v1.1.2
+### v1.1.2 (Latest)
 
 - Fixed `Ctrl + Shift + M` popup so an unselected single node still appears under `WARP TARGETS`.
 - Ensured modal dialogs (`Rename Node` and `Macro mgmt`) reliably acquire foreground keyboard focus when opened over applications such as MS Word.
@@ -374,7 +378,11 @@ To completely exit the application, select **Exit** from the popup menu or the s
 
 ## License
 
-Freeware
+- **Personal & Non-Profit Use**: Free (non-commercial personal use, academic, research, and non-profit organizations)
+- **Commercial / For-Profit Organizations**: Paid license required (commercial use and internal enterprise deployment)
+
+For commercial licensing, enterprise adoption, or custom inquiries, please contact **sanglim.lee@hotmail.com**.  
+Unauthorized redistribution or commercial resale is prohibited.
 
 ---
 
