@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mouse-moon": {
+      "url": "http://127.0.0.1:47891/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_64_HEX_TOKEN_FROM_LOCALAPPDATA_MOUSEMOON_MCP_CONFIG_JSON"
+      }
+    }
+  }
+}
+
