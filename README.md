@@ -27,6 +27,8 @@
 1. **MS Word 작업 중 YouTube 광고 건너뛰기**: MS Word로 문서를 작성하는 도중 YouTube 광고가 나오면, 매크로 한 번으로 광고를 끄거나 건너뛴 뒤 즉시 MS Word의 원래 위치로 복귀해 편집을 이어갈 수 있습니다.
 2. **MS Word 캡션 추가 및 스타일 자동 변경**: MS Word로 작업할 때 매크로를 이용해 캡션을 추가하고 원하는 캡션 스타일로 변경한 뒤, 흐름이 끊기지 않고 바로 편집을 계속할 수 있습니다.
 
+![macro shot](./document/macro_click_and_return.png)
+
 ---
 
 ## 주요 기능
@@ -220,6 +222,8 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 
 1. **Skip YouTube Ads While Editing in MS Word**: When a YouTube ad starts playing while you are working in MS Word, trigger a macro to close or skip the ad and immediately return to your MS Word document to resume editing without losing focus.
 2. **Insert & Style Captions in MS Word Automatically**: While editing in MS Word, run a macro to insert a caption, switch it to your preferred caption style, and immediately continue writing without repetitive manual clicks.
+
+![macro shot](./document/macro_click_and_return.png)
 
 ---
 
