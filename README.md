@@ -134,7 +134,7 @@ Mouse Moon을 종료한다.
 
 ## 변경 이력
 
-### v2.1.0 (테스트 버전 / Test Preview)
+### v2.1.0 (Latest)
 
 > **안내**: 본 v2.1.0은 내장 MCP 서버, Python 고속 자동 테스트 러너(`ai_client/python_runner`), 공개 데모 타깃 앱(`mouse_moon_sandbox`)을 포함한 **테스트용 프리뷰 버전**입니다.  
 > **Macro(매크로)** 및 **MCP/자동 테스트** 기능은 프리뷰 기간(`2029.12.31`까지) 동안 제공되며, 만료 후에도 `Quick Warp`와 해당 기능은 안내 메시지와 함께 계속 사용하실 수 있습니다.
@@ -145,7 +145,7 @@ Mouse Moon을 종료한다.
 - `new_windows` 및 신규 다이얼로그 감지에 시스템·보조 창(`SysShadow`, `tooltips_class32`, `IME`, `MSCTFIME UI`, `CiceroUIWndFrame` 등) 공통 필터를 적용했고, 닫힌 창 HWND로 `create_node`가 호출될 때 디버거 중단 없이 `[WARN]` 로그 기록 및 구조화 오류(`isError: true`)를 반환하도록 안정화했다.
 - [ai_client/README.md](./ai_client/README.md)에 기존 자동화 툴 vs AI Client 단독 vs `AI Client + Python + Mouse Moon` 3자 비교표, Python 테스트 스크립트 생성 프롬프트 예시, `mouse_moon_sandbox` 실행 가이드를 정리했다.
 
-### v2.0.1 (테스트 버전 / Test Preview)
+### v2.0.1
 
 > **안내**: 본 v2.0.1은 내장 MCP 서버 및 AI 자동 테스트 연동을 포함한 **테스트용 프리뷰 버전**입니다.  
 > **Macro(매크로)** 및 **MCP/자동 테스트** 기능은 프리뷰 기간(`2029.12.31`까지) 동안 제공되며, 만료 후에도 `Quick Warp`와 해당 기능은 안내 메시지와 함께 계속 사용하실 수 있습니다.
@@ -343,7 +343,7 @@ To completely exit the application, select **Exit** from the popup menu or the s
 
 ## Release Notes
 
-### v2.1.0 (Test Preview)
+### v2.1.0 (Latest)
 
 > **Note**: v2.1.0 is a **test preview release** introducing the Python fast auto-test runner (`ai_client/python_runner`) with a Tier 1–3 oracle and the open-source WPF target demo app (`mouse_moon_sandbox`).  
 > **Macro** and **MCP/Auto-Test** are provided under a preview period through `2029.12.31` (after expiration, `Quick Warp` and these features remain available with a soft notice).
@@ -354,7 +354,7 @@ To completely exit the application, select **Exit** from the popup menu or the s
 - Applied a unified ignored-window-class filter (`SysShadow`, `tooltips_class32`, `IME`, `MSCTFIME UI`, `CiceroUIWndFrame`, etc.) across `new_windows` and dialog detection, and converted closed-HWND `create_node` failures into structured MCP `isError: true` responses with `[WARN]` logging.
 - Added [ai_client/README.md](./ai_client/README.md) with a 3-way comparison (Traditional Tools vs. Standalone AI Client vs. `AI Client + Python + Mouse Moon`), ready-to-use Python script generation prompts, and `mouse_moon_sandbox` execution guides.
 
-### v2.0.1 (Test Preview)
+### v2.0.1 
 
 > **Note**: v2.0.1 is a **test preview release** introducing the built-in MCP server and AI-assisted auto-testing features.  
 > **Macro** and **MCP/Auto-Test** are provided under a preview period through `2029.12.31` (after expiration, `Quick Warp` and these features remain available with a soft notice).
@@ -368,7 +368,7 @@ To completely exit the application, select **Exit** from the popup menu or the s
 - Added elevated-window detection when creating nodes from a non-elevated Mouse Moon instance with an optional one-click **Restart as Admin** prompt, improved drag/tray hook state handling, and removed unnecessary menu toasts.
 - Added a soft preview expiration notice module (`~2029.12.31`) for **Macro** and **MCP/Auto-Test**.
 
-### v1.1.2 (Latest)
+### v1.1.2 
 
 - Fixed `Ctrl + Shift + M` popup so an unselected single node still appears under `WARP TARGETS`.
 - Ensured modal dialogs (`Rename Node` and `Macro mgmt`) reliably acquire foreground keyboard focus when opened over applications such as MS Word.
