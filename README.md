@@ -36,7 +36,7 @@
 - Quick Warp (마우스 순간 이동 및 노드 직접 클릭 창 활성화)
 - Node Macro (다중 마우스/키보드 스텝, 인터랙티브 `Wait For` 대기 및 스마트 다이얼로그 감지·복귀)
 - 영구 노드 프로필 저장/열기, 앱 재실행 및 독립 서브 창 자동 복원(`DORMANT` 동적 바인딩)
-- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측) *(v2.0.0 테스트 기능)*
+- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측) *(v2.0.1 테스트 기능)*
 - 비동기 진단 파일 로깅(5 MB 롤링·7일 보관), 시스템 트레이 상주, 키보드 팝업 제어 및 Windows 자동 실행
 
 ---
@@ -136,16 +136,19 @@ Mouse Moon을 종료한다.
 
 ## 변경 이력
 
-### v2.0.0 (테스트 버전 / Test Preview)
+### v2.0.1 (테스트 버전 / Test Preview)
 
-> **안내**: 본 v2.0.0은 내장 MCP 서버 및 AI 자동 테스트 연동을 포함한 **테스트용 프리뷰 버전**입니다.
+> **안내**: 본 v2.0.1은 내장 MCP 서버 및 AI 자동 테스트 연동을 포함한 **테스트용 프리뷰 버전**입니다.  
+> **Macro(매크로)** 및 **MCP/자동 테스트** 기능은 프리뷰 기간(`2029.12.31`까지) 동안 제공되며, 만료 후에도 `Quick Warp`와 해당 기능은 안내 메시지와 함께 계속 사용하실 수 있습니다.
 
 - 내장 로컬 Streamable HTTP MCP 서버(`127.0.0.1`, 기본 포트 `47891`, 기본 `OFF`, Bearer 토큰 인증 및 `Origin`/`Host` 헤더 차단)와 트레이 `MCP Server: ON/OFF` 토글, CLI 실행 인자(`--mcp`, `--mcp-port`, `--mcp-token`, `--mcp-ephemeral-token`, `--no-tray`)를 추가했다.
 - AI 클라이언트 자동 테스트 연동을 위한 24종 MCP Tool을 구현했다(상태·프로필·창/노드/매크로 조회, API 동적 노드 생성·삭제·세션 격리 정리, 옵션형 화면 캡처·전/후 픽셀 `diff`·`IsHungAppWindow` 프리징/프로세스 생존 관측, 클립보드 조회).
 - 세션 기반 단일 스텝 실행(`session_step_next`)과 체크포인트 연속 실행(`session_run_to_checkpoint`, 스텝별 `checkpoint` 저장) 및 내부 진행 단계(`BEFORE_ACTION`/`DURING_ACTION`/`AFTER_ACTION_WAIT`) 추적을 추가했다.
 - 자동 테스트 실행 중 사용자가 트랙볼/마우스(데드존 적용) 또는 키보드를 입력하면 즉시 일시정지해 입력을 양보하고, AI 클라이언트가 보낸 4색 추천 배지(`Retry Step` / `Next Step` / `Restart Case` / `Abort Case`)를 상단 중앙에 고정 표시해 `Ctrl + Shift + R` 또는 배지 클릭으로 안전하게 재개하도록 구현했다.
 - 매크로 스텝의 사용자 입력 대기 시 AI 클라이언트가 화면 상단에 멀티라인 안내 메시지를 표시하고 스텝 완료 시 자동 숨김 처리하는 `show_hud_message` 기능과, 클라이언트 연동 자료(`ai_client/mcp_client_config.example.json`, `ai_client/SKILL.md`)를 추가했다.
-- 전역 훅을 블로킹하지 않는 비동기 파일 로거(실행 폴더 `logs\` 우선·`%LocalAppData%\MouseMoon\logs\` 폴백, 5 MB 초과 시 `_1`/`_2` 롤링, 7일 보관 자동 정리)와 트레이 `Debug Log: ON/OFF` 토글을 추가했다.
+- 비동기 파일 로거(실행 폴더 `logs\` 우선·`%LocalAppData%\MouseMoon\logs\` 폴백, 5 MB 롤링, 7일 자동 정리)와 트레이 `Debug Log: ON/OFF` 토글을 추가했다.
+- 일반 권한에서 관리자 권한 창에 노드를 생성할 때 Windows UIPI 차단 가능성을 알리고 바로 `Restart as Admin`을 실행할 수 있는 안내창을 추가했으며, 드래그·트레이 메뉴 훅 상태 동기화 및 불필요한 메뉴 토스트 제거 등 안정성을 개선했다.
+- `Macro` 및 `MCP/자동 테스트` 프리뷰 기간(`~2029.12.31`) 소프트 안내 모듈을 추가했다.
 
 ### v1.1.2 (Latest)
 
@@ -188,6 +191,7 @@ Mouse Moon을 종료한다.
 
 - **개인 및 비영리 기관**: 무료 (비상업적 개인 사용, 교육·연구·비영리 목적)
 - **영리 기관 (기업·법인 등)**: 유료 (상업적 업무 환경에서의 사용 및 사내 배포 시 별도 상업용 라이선스 필요)
+- **프리뷰 기능 안내 (`Macro` / `MCP·자동 테스트`)**: 프리뷰 기간(`2029.12.31`까지) 동안 제공되며, 만료 후에도 `Quick Warp`와 해당 기능은 안내 메시지와 함께 계속 사용할 수 있습니다.
 
 영리 기관 도입, 상업용 라이선스 및 맞춤 기능 문의는 아래 이메일로 연락해 주세요.  
 무단 재배포 및 상업적 재판매는 금지됩니다.
@@ -232,7 +236,7 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 - Quick Warp (Cursor Teleportation & Direct Node Click Window Activation)
 - Node Macro (Multi-step mouse/keyboard macros with interactive `Wait For` pauses and smart dialog detection/return)
 - Permanent node profiles (Save/Load & automatic restoration for relaunched apps and scheduled sub-windows)
-- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation) *(v2.0.0 Test Preview)*
+- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation) *(v2.0.1 Test Preview)*
 - Asynchronous diagnostic file logging (5 MB rolling, 7-day retention), system tray residence, keyboard popup control, and Windows auto-start
 
 ---
@@ -332,9 +336,10 @@ To completely exit the application, select **Exit** from the popup menu or the s
 
 ## Release Notes
 
-### v2.0.0 (Test Preview)
+### v2.0.1 (Test Preview)
 
-> **Note**: v2.0.0 is a **test preview release** introducing the built-in MCP server and AI-assisted auto-testing features.
+> **Note**: v2.0.1 is a **test preview release** introducing the built-in MCP server and AI-assisted auto-testing features.  
+> **Macro** and **MCP/Auto-Test** are provided under a preview period through `2029.12.31` (after expiration, `Quick Warp` and these features remain available with a soft notice).
 
 - Added a built-in local Streamable HTTP MCP server (`127.0.0.1`, default port `47891`, OFF by default, constant-time Bearer token auth with `Origin`/`Host` blocking), tray **MCP Server: ON/OFF** toggle, and CLI flags (`--mcp`, `--mcp-port`, `--mcp-token`, `--mcp-ephemeral-token`, `--no-tray`).
 - Implemented 24 MCP tools for AI-driven automated testing (status/profile/window/node/macro discovery, dynamic API node creation/deletion with session-scoped cleanup, optional screen capture with before/after pixel `diff`, `IsHungAppWindow` freeze/crash health checks, and clipboard reading).
@@ -342,6 +347,8 @@ To completely exit the application, select **Exit** from the popup menu or the s
 - Added real-time user interruption detection (trackball/mouse with deadzone and keyboard input) that immediately yields control and pauses the session, paired with a fixed top-center 4-color AI-recommended resume badge (`Retry Step` / `Next Step` / `Restart Case` / `Abort Case`) operable via `Ctrl + Shift + R` or direct badge click.
 - Added `show_hud_message` so AI clients can display multi-line on-screen guidance banners during interactive user-input `Wait For` macro steps (with automatic dismissal upon step completion), along with AI client integration assets (`ai_client/mcp_client_config.example.json`, `ai_client/SKILL.md`).
 - Added a non-blocking asynchronous file logger (`logs\` beside the executable with `%LocalAppData%\MouseMoon\logs\` fallback, 5 MB `_1`/`_2` rolling, and 7-day automatic cleanup) with a tray **Debug Log: ON/OFF** toggle.
+- Added elevated-window detection when creating nodes from a non-elevated Mouse Moon instance with an optional one-click **Restart as Admin** prompt, improved drag/tray hook state handling, and removed unnecessary menu toasts.
+- Added a soft preview expiration notice module (`~2029.12.31`) for **Macro** and **MCP/Auto-Test**.
 
 ### v1.1.2 (Latest)
 
@@ -384,6 +391,7 @@ To completely exit the application, select **Exit** from the popup menu or the s
 
 - **Personal & Non-Profit Use**: Free (non-commercial personal use, academic, research, and non-profit organizations)
 - **Commercial / For-Profit Organizations**: Paid license required (commercial use and internal enterprise deployment)
+- **Preview Notice (`Macro` / `MCP & Auto-Test`)**: Provided under a preview period through `2029.12.31`; after expiration, `Quick Warp` and these features remain available with a soft notice.
 
 For commercial licensing, enterprise adoption, or custom inquiries, please contact **sanglim.lee@hotmail.com**.  
 Unauthorized redistribution or commercial resale is prohibited.
