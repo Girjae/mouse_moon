@@ -77,6 +77,7 @@ description: Mouse Moon 내장 로컬 MCP 서버를 이용해 Windows 데스크�
    - 케이스의 `oracle.must_pass` 모든 항목을 이미지·창 제목·클립보드(`read_clipboard`)로 최종 대조한다.
 
 ### 단계 6: 동적 UI 대응 (프로필에 없는 버튼/영역)
+- 초기 화면 탐색 시 대상 창이 다른 창 뒤에 가려져 있을 수 있으므로 `observe_window(hwnd, capture: true, bring_to_front: true)`로 전면 활성화 후 캡처한다.
 - 화면 캡처에서 프로필에 등록되지 않은 버튼이나 영상 내부 좌표를 눌러야 할 때:
   1. 대상 창 이미지에서 목표 지점의 상대 비율(`rel_x`, `rel_y` ∈ `0.0 ~ 1.0`)을 산출한다.
   2. `create_node(session_id, name, coord_mode: "WINDOW_RELATIVE", hwnd, rel_x, rel_y, tag: case_id, hud_visible: false)`로 임시 노드를 생성한다.
@@ -110,4 +111,25 @@ description: Mouse Moon 내장 로컬 MCP 서버를 이용해 Windows 데스크�
 1. 시나리오가 성공·실패·중단 어느 경로로 끝나든 **반드시 `session_end(session_id, cleanup_nodes: true)`를 호출**해 동적 노드와 실행 잠금을 해제한다.
 2. 문제가 발생한 경우 `get_recent_logs(limit: 50, min_level: "WARN")`를 조회해 Mouse Moon 내부 경고/오류 로그를 실패 리포트에 첨부한다.
 3. 최종 결과는 케이스별 `ID / 이름 / PASS·FAIL·ABORTED / 소요시간 / 판단 근거 / 저장된 증적 이미지 경로` 표로 정리해 사용자에게 보고한다.
+
+---
+
+## 6. 고속 회귀 테스트 모드 (AI 스크립트 작성 → Python 실행 → Tier 1~3 오라클)
+
+반복 회귀 테스트나 다수 케이스를 빠르게 실행할 때는 AI가 매 스텝 MCP를 직접 호출하는 대신, **`ai_client/python_runner/` SDK를 사용하는 Python 테스트 스크립트를 작성·실행**하는 방식을 우선 권장한다.
+
+1. **스크립트 작성**:
+   - `python_runner.mouse_moon_client_t`: `%LocalAppData%\MouseMoon\mcp_runtime.json`에서 엔드포인트·토큰을 자동 로드해 Mouse Moon MCP 도구를 초고속 HTTP 호출한다.
+   - `python_runner.oracle_engine_t`: 계층형 오라클을 적용한다.
+     - **Tier 1 (결정적 센서)**: `send_input_ok`, `process_alive`, `is_hung`, `new_windows`, `diff_ratio`, `read_clipboard`, 창 제목 검증 (0ms, 비용 0).
+     - **Tier 2 (로컬 비전)**: Pillow 기반 ROI 대표 색상 커버리지 및 골든 이미지 유사도 비교 (오프라인, 비용 0).
+     - **Tier 3 (선택적 AI VLM 에스컬레이션)**: 명시적 시각 판정 체크포인트이거나 Tier 1/2에서 실패한 경우에만 발동한다.
+       - `GEMINI_API_KEY` 환경변수 또는 `%LocalAppData%\MouseMoon\ai_oracle.json`에 키가 있으면 Gemini API로 자동 판정한다.
+       - 키가 없으면 `%LocalAppData%\MouseMoon\test_reports\`에 증적 PNG와 `NEEDS_AI_REVIEW` 번들을 저장한다.
+   - `python_runner.report_builder_t`: 실행 결과를 JSON + Markdown 표로 원자적 저장한다.
+2. **실행 및 후속 검토**:
+   - Python 스크립트 실행 후 생성된 리포트 JSON을 읽어, 상태가 `NEEDS_AI_REVIEW` 또는 `FAIL`인 케이스의 증적 PNG만 AI 클라이언트가 직접 열어 최종 PASS/FAIL 판정 및 원인 분석을 완료한다.
+3. **시크릿 보안 규칙**:
+   - `GEMINI_API_KEY` 등 API 키는 절대로 프로젝트 폴더나 `ai_client/` 내부에 기록하지 말고, Windows 환경변수 또는 `%LocalAppData%\MouseMoon\ai_oracle.json`에만 보관한다.
+
 

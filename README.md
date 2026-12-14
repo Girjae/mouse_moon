@@ -27,8 +27,6 @@
 1. **MS Word 작업 중 YouTube 광고 건너뛰기**: MS Word로 문서를 작성하는 도중 YouTube 광고가 나오면, 매크로 한 번으로 광고를 끄거나 건너뛴 뒤 즉시 MS Word의 원래 위치로 복귀해 편집을 이어갈 수 있습니다.
 2. **MS Word 캡션 추가 및 스타일 자동 변경**: MS Word로 작업할 때 매크로를 이용해 캡션을 추가하고 원하는 캡션 스타일로 변경한 뒤, 흐름이 끊기지 않고 바로 편집을 계속할 수 있습니다.
 
-![macro shot](./document/macro_click_and_return.png)
-
 ---
 
 ## 주요 기능
@@ -36,7 +34,7 @@
 - Quick Warp (마우스 순간 이동 및 노드 직접 클릭 창 활성화)
 - Node Macro (다중 마우스/키보드 스텝, 인터랙티브 `Wait For` 대기 및 스마트 다이얼로그 감지·복귀)
 - 영구 노드 프로필 저장/열기, 앱 재실행 및 독립 서브 창 자동 복원(`DORMANT` 동적 바인딩)
-- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측) *(v2.0.1 테스트 기능)*
+- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.1.0 테스트 기능)*
 - 비동기 진단 파일 로깅(5 MB 롤링·7일 보관), 시스템 트레이 상주, 키보드 팝업 제어 및 Windows 자동 실행
 
 ---
@@ -136,6 +134,17 @@ Mouse Moon을 종료한다.
 
 ## 변경 이력
 
+### v2.1.0 (테스트 버전 / Test Preview)
+
+> **안내**: 본 v2.1.0은 내장 MCP 서버, Python 고속 자동 테스트 러너(`ai_client/python_runner`), 공개 데모 타깃 앱(`mouse_moon_sandbox`)을 포함한 **테스트용 프리뷰 버전**입니다.  
+> **Macro(매크로)** 및 **MCP/자동 테스트** 기능은 프리뷰 기간(`2029.12.31`까지) 동안 제공되며, 만료 후에도 `Quick Warp`와 해당 기능은 안내 메시지와 함께 계속 사용하실 수 있습니다.
+
+- `ai_client/python_runner` Python 고속 자동 테스트 SDK(`mouse_moon_client.py`, `oracle.py`, `report.py`)를 추가했다. AI 클라이언트가 Python 테스트 스크립트를 작성·실행하고, **Tier 1(결정적 센서·Diff·클립보드) → Tier 2(Pillow 로컬 ROI 색상·골든 이미지 유사도) → Tier 3(선택적 Gemini VLM API 또는 `NEEDS_AI_REVIEW` 증적 번들)** 계층형 오라클로 판정하며, `GEMINI_API_KEY`는 저장소 외부(환경변수 또는 `%LocalAppData%\MouseMoon\ai_oracle.json`)로 안전하게 격리했다.
+- 외부에서도 기밀 소프트웨어 없이 MCP 자동 테스트를 바로 체험할 수 있는 독립 WPF 데모 앱 **`mouse_moon_sandbox`** 소스를 공개했다(좌/더블/우클릭, 키보드·클립보드, 30항목 스크롤 `ComboBox`/`ListBox`, 모달·모덜리스 서브 창, 3초/6초 `IsHungAppWindow` 프리징 시뮬레이션, 인터랙티브 ROI 드래그 캔버스, 실시간 이벤트 로그).
+- `observe_window`(및 `capture_options`)에 **`bring_to_front`** 옵션을 추가해 다른 창 뒤에 가려진 대상 창도 별도 우회 클릭 없이 전면 활성화 후 깨끗하게 캡처하도록 개선했다.
+- `new_windows` 및 신규 다이얼로그 감지에 시스템·보조 창(`SysShadow`, `tooltips_class32`, `IME`, `MSCTFIME UI`, `CiceroUIWndFrame` 등) 공통 필터를 적용했고, 닫힌 창 HWND로 `create_node`가 호출될 때 디버거 중단 없이 `[WARN]` 로그 기록 및 구조화 오류(`isError: true`)를 반환하도록 안정화했다.
+- [ai_client/README.md](./ai_client/README.md)에 기존 자동화 툴 vs AI Client 단독 vs `AI Client + Python + Mouse Moon` 3자 비교표, Python 테스트 스크립트 생성 프롬프트 예시, `mouse_moon_sandbox` 실행 가이드를 정리했다.
+
 ### v2.0.1 (테스트 버전 / Test Preview)
 
 > **안내**: 본 v2.0.1은 내장 MCP 서버 및 AI 자동 테스트 연동을 포함한 **테스트용 프리뷰 버전**입니다.  
@@ -227,8 +236,6 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 1. **Skip YouTube Ads While Editing in MS Word**: When a YouTube ad starts playing while you are working in MS Word, trigger a macro to close or skip the ad and immediately return to your MS Word document to resume editing without losing focus.
 2. **Insert & Style Captions in MS Word Automatically**: While editing in MS Word, run a macro to insert a caption, switch it to your preferred caption style, and immediately continue writing without repetitive manual clicks.
 
-![macro shot](./document/macro_click_and_return.png)
-
 ---
 
 ## Features
@@ -236,7 +243,7 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 - Quick Warp (Cursor Teleportation & Direct Node Click Window Activation)
 - Node Macro (Multi-step mouse/keyboard macros with interactive `Wait For` pauses and smart dialog detection/return)
 - Permanent node profiles (Save/Load & automatic restoration for relaunched apps and scheduled sub-windows)
-- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation) *(v2.0.1 Test Preview)*
+- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.1.0 Test Preview)*
 - Asynchronous diagnostic file logging (5 MB rolling, 7-day retention), system tray residence, keyboard popup control, and Windows auto-start
 
 ---
@@ -335,6 +342,17 @@ To completely exit the application, select **Exit** from the popup menu or the s
 ---
 
 ## Release Notes
+
+### v2.1.0 (Test Preview)
+
+> **Note**: v2.1.0 is a **test preview release** introducing the Python fast auto-test runner (`ai_client/python_runner`) with a Tier 1–3 oracle and the open-source WPF target demo app (`mouse_moon_sandbox`).  
+> **Macro** and **MCP/Auto-Test** are provided under a preview period through `2029.12.31` (after expiration, `Quick Warp` and these features remain available with a soft notice).
+
+- Added the `ai_client/python_runner` Python auto-test SDK (`mouse_moon_client.py`, `oracle.py`, `report.py`) so AI clients can author and run fast deterministic Python test scripts with a **3-tier oracle** (**Tier 1** deterministic sensors/diff/clipboard → **Tier 2** local Pillow ROI color & golden-image similarity → **Tier 3** selective Gemini VLM API or `NEEDS_AI_REVIEW` evidence bundle), atomic JSON/Markdown reporting, and repository-isolated `GEMINI_API_KEY` loading (environment variable or `%LocalAppData%\MouseMoon\ai_oracle.json`).
+- Published the standalone WPF demo target app **`mouse_moon_sandbox`** source for immediate hands-on MCP auto-testing (Left/Double/Right clicks, keyboard/clipboard state oracle, 30-item scrollable `ComboBox`/`ListBox`, modal & modeless sub-windows, 3s/6s `IsHungAppWindow` freeze simulation, interactive ROI drag canvas, and live event log).
+- Added the `bring_to_front` option to `observe_window` (and `capture_options`) so occluded windows are activated and repainted cleanly before `BitBlt` capture without extra workaround steps.
+- Applied a unified ignored-window-class filter (`SysShadow`, `tooltips_class32`, `IME`, `MSCTFIME UI`, `CiceroUIWndFrame`, etc.) across `new_windows` and dialog detection, and converted closed-HWND `create_node` failures into structured MCP `isError: true` responses with `[WARN]` logging.
+- Added [ai_client/README.md](./ai_client/README.md) with a 3-way comparison (Traditional Tools vs. Standalone AI Client vs. `AI Client + Python + Mouse Moon`), ready-to-use Python script generation prompts, and `mouse_moon_sandbox` execution guides.
 
 ### v2.0.1 (Test Preview)
 

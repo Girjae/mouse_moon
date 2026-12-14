@@ -1,0 +1,5 @@
+# 표준 라이브러리만으로 Tier 1 및 Tier 3(Gemini REST API)까지 동작한다.
+# Tier 2 로컬 비전 오라클(ROI 색상·골든 이미지 비교)과 pytest 실행을 위해 아래 패키지를 권장한다.
+Pillow>=10.0.0
+pytest>=8.0.0
+

@@ -1,0 +1,74 @@
+<Window x:Class="mouse_moon_sandbox.dialog.modeless_inspector_window_t"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sandbox Modeless Inspector"
+        Width="340"
+        Height="240"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#1B212C"
+        Foreground="#E8EEF7">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="MULTI-WINDOW TARGET"
+                       FontSize="11"
+                       FontWeight="Bold"
+                       Foreground="#FFC44D"
+                       Margin="0,0,0,4"/>
+            <TextBlock Text="멀티 창 Quick Warp, 창 간 매크로 체인 및 API 동적 노드 생성 테스트용 독립 창입니다."
+                       FontSize="11.5"
+                       Foreground="#B8C4D8"
+                       TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Border Grid.Row="1"
+                Margin="0,12,0,12"
+                Padding="12"
+                CornerRadius="6"
+                Background="#12161F"
+                BorderBrush="#334056"
+                BorderThickness="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock x:Name="ui_ping_count_text"
+                           Text="Inspector Pings: 0"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Foreground="#48E0B4"
+                           HorizontalAlignment="Center"/>
+                <TextBlock x:Name="ui_last_ping_text"
+                           Text="Ready"
+                           FontSize="11"
+                           Foreground="#94A3B8"
+                           HorizontalAlignment="Center"
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="ui_ping_button"
+                    Content="Ping Main (+1)"
+                    Width="112"
+                    Height="32"
+                    Margin="0,0,8,0"
+                    Background="#2B5B84"
+                    Foreground="White"
+                    FontWeight="SemiBold"
+                    BorderBrush="#60D0FF"
+                    Click="on_ping_clicked_"/>
+            <Button Content="Close"
+                    Width="76"
+                    Height="32"
+                    Background="#2D3546"
+                    Foreground="#E2E8F0"
+                    BorderBrush="#4A5568"
+                    Click="on_close_clicked_"/>
+        </StackPanel>
+    </Grid>
+</Window>
+
