@@ -34,7 +34,7 @@
 - Quick Warp (마우스 순간 이동 및 노드 직접 클릭 창 활성화)
 - Node Macro (다중 마우스/키보드 스텝, 인터랙티브 `Wait For` 대기 및 스마트 다이얼로그 감지·복귀)
 - 영구 노드 프로필 저장/열기, 앱 재실행 및 독립 서브 창 자동 복원(`DORMANT` 동적 바인딩)
-- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.1.0 테스트 기능)*
+- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.1.1 테스트 기능)*
 - 비동기 진단 파일 로깅(5 MB 롤링·7일 보관), 시스템 트레이 상주, 키보드 팝업 제어 및 Windows 자동 실행
 
 ---
@@ -134,7 +134,14 @@ Mouse Moon을 종료한다.
 
 ## 변경 이력
 
-### v2.1.0 (Latest)
+### v2.1.1 (Latest)
+
+- **멀티 창·듀얼 모니터 `Perm (App)` 노드 고정 개선**: Visual Studio의 떼어낸 문서 탭 등 동일 앱의 여러 창이 동시에 열려 있을 때 다른 창을 클릭해도 `Perm (App)` 노드가 임의로 옮겨가지 않고 원래 바인딩된 창에 고정되도록 개선했다(창이 닫혀 `DORMANT` 상태가 되었을 때만 새 창에 자동 복원).
+- **편집 중 브랜치 노드 충돌 및 팝업 오발 방지**:
+  - 일반 키보드 타이핑 시 브랜치 노드가 거점 노드로 부드럽게 귀환하고, 커서가 `90px` 이상 이동할 때만 재추종하도록 구현해 코딩·문서 편집 중 짧은 수정 클릭 시 충돌을 막았다.
+  - 브랜치 추종 위치를 커서 정중앙 일직선 대신 대각선 바깥(`+46, +42px`, 창 우측·하단 경계에서는 반대 대각선 자동 반사)으로 변경하고, 커서가 브랜치로 의도적 접근 시 제자리에 고정하며 이동 중 호버 오픈을 차단했다.
+
+### v2.1.0
 
 > **안내**: 본 v2.1.0은 내장 MCP 서버, Python 고속 자동 테스트 러너(`ai_client/python_runner`), 공개 데모 타깃 앱(`mouse_moon_sandbox`)을 포함한 **테스트용 프리뷰 버전**입니다.  
 > **Macro(매크로)** 및 **MCP/자동 테스트** 기능은 프리뷰 기간(`2029.12.31`까지) 동안 제공되며, 만료 후에도 `Quick Warp`와 해당 기능은 안내 메시지와 함께 계속 사용하실 수 있습니다.
@@ -243,7 +250,7 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 - Quick Warp (Cursor Teleportation & Direct Node Click Window Activation)
 - Node Macro (Multi-step mouse/keyboard macros with interactive `Wait For` pauses and smart dialog detection/return)
 - Permanent node profiles (Save/Load & automatic restoration for relaunched apps and scheduled sub-windows)
-- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.1.0 Test Preview)*
+- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.1.1 Test Preview)*
 - Asynchronous diagnostic file logging (5 MB rolling, 7-day retention), system tray residence, keyboard popup control, and Windows auto-start
 
 ---
@@ -343,7 +350,14 @@ To completely exit the application, select **Exit** from the popup menu or the s
 
 ## Release Notes
 
-### v2.1.0 (Latest)
+### v2.1.1 (Latest)
+
+- **Multi-Window & Dual-Monitor `Perm (App)` Node Pinning**: Prevented `Perm (App)` nodes from jumping to another window of the same app (e.g., Visual Studio main window vs. detached floating document tabs across dual monitors) when switching focus; nodes now stay anchored to their bound window while it remains open and only rebind when transitioning from `DORMANT`.
+- **Editor-Friendly Branch Trailing & Popup Anti-Collision**:
+  - Retreated the branch node smoothly back to its regional pin during normal typing and only resumed cursor following once the cursor moves `90px` or more, eliminating accidental triggers during quick editing clicks.
+  - Switched branch trailing from collinear pursuit to a diagonal offset (`+46, +42px`, auto-reflecting at right/bottom window edges), froze the branch in place during intentional cursor approach, and suppressed hover-open while the branch is in flight.
+
+### v2.1.0
 
 > **Note**: v2.1.0 is a **test preview release** introducing the Python fast auto-test runner (`ai_client/python_runner`) with a Tier 1–3 oracle and the open-source WPF target demo app (`mouse_moon_sandbox`).  
 > **Macro** and **MCP/Auto-Test** are provided under a preview period through `2029.12.31` (after expiration, `Quick Warp` and these features remain available with a soft notice).
