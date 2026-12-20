@@ -34,7 +34,7 @@
 - Quick Warp (마우스 순간 이동 및 노드 직접 클릭 창 활성화)
 - Node Macro (다중 마우스/키보드 스텝, 인터랙티브 `Wait For` 대기 및 스마트 다이얼로그 감지·복귀)
 - 영구 노드 프로필 저장/열기, 앱 재실행 및 독립 서브 창 자동 복원(`DORMANT` 동적 바인딩)
-- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.1.1 테스트 기능)*
+- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.1.2 테스트 기능)*
 - 비동기 진단 파일 로깅(5 MB 롤링·7일 보관), 시스템 트레이 상주, 키보드 팝업 제어 및 Windows 자동 실행
 
 ---
@@ -106,9 +106,17 @@ Quick Warp 동작 방식을 설정한다.
 - `Perm (App)`: 영구 노드·앱 공통(`process + class` 기준, MS Word 등 문서 제목이 바뀌어도 자동 복원)
 - `Perm (Title)`: 영구 노드·창 제목 일치(`캡션` 다이얼로그 등 독립 서브 창이나 특정 창에 자동 복원)
 
+### Nodes (Show / Hide)
+
+화면의 모든 지역 노드 핀과 브랜치 표시 여부를 한 번에 전환한다(기본값: `Show`). `Hide` 상태에서도 `Free Branch` 또는 `Ctrl + Shift + M` 팝업을 통해 `WARP TARGETS`, `MACROS`, `Nodes: Show` 복원을 계속 사용할 수 있다.
+
 ### Ghost Line
 
 노드와 브랜치 노드를 연결하는 선의 표시 여부를 설정한다(기본값: `OFF`).
+
+### Free Branch
+
+거점 노드가 없는 창이나 바탕화면(또는 `Nodes: Hide` 상태)에서도 커서를 대각선 오프셋으로 추종하는 독립 브랜치 노드의 활성화 여부를 설정한다(기본값: `ON`). 호버 시 비연결 팝업 메뉴를 바로 열 수 있다.
 
 ### Exit
 
@@ -123,7 +131,7 @@ Mouse Moon을 종료한다.
 - `Ctrl + Shift + M`: 현재 커서 위치에 팝업 메뉴 표시
 - `Ctrl + Shift + R`: 자동 테스트 중 사용자 개입 일시정지 시 AI 추천 재개 승인
 - 팝업 메뉴 내 `↑` / `↓`: 항목 선택 이동
-- 팝업 메뉴 내 `←` / `→`: 설정 값 변경 (`Resp. Time`, `Satellite`, `Node`, `Ghost Line`)
+- 팝업 메뉴 내 `←` / `→`: 설정 값 변경 (`Resp. Time`, `Satellite`, `Node`, `Nodes`, `Ghost Line`, `Free Branch`)
 - 팝업 메뉴 내 `Enter` / `ESC`: 선택 항목 실행 / 팝업 닫기 (매크로 실행 중 `ESC`는 비상 정지)
 
 참고:
@@ -134,7 +142,15 @@ Mouse Moon을 종료한다.
 
 ## 변경 이력
 
-### v2.1.1 (Latest)
+### v2.1.2 (Latest)
+
+- **노드 미연결 매크로 신규 삽입 모드**: 특정 노드에서 `Macro mgmt`를 열었을 때 해당 노드에 연결된 매크로가 없으면 기존 첫 번째 매크로를 덮어쓰지 않고 신규 매크로 삽입 상태로 바로 시작하도록 개선했다(기존 매크로만 편집할 때 미사용 빈 초안은 자동 정리).
+- **팝업 메뉴 매크로 이름순 정렬**: 팝업 메뉴의 `MACROS` 목록과 `Macro mgmt` 콤보박스에서 매크로가 이름순(대소문자 무시)으로 정렬되어 표시되도록 변경했다.
+- **전체 노드 Show/Hide 토글**: 팝업 메뉴 `SYSTEM SETTINGS`에 `Nodes: Show / Hide` 항목을 추가해 화면의 모든 지역 노드 핀을 일괄 숨김/표시할 수 있게 했다(숨김 중 새 노드 생성 시 자동 표시, `←`/`→` 실시간 전환 지원).
+- **Free Branch Node 제공**: 거점 노드가 없는 창·바탕화면(또는 `Nodes: Hide` 상태)에서도 커서를 대각선 오프셋으로 추종하는 독립 **Free Branch** 노드(하늘색 링)와 `Free Branch: ON / OFF` 토글을 추가했다(타이핑 시 자동 숨김·90px 이동 시 재활성화, 작업표시줄 회피).
+- **간헐적 클릭 잠김(커서 클릭 불가) 현상 수정**: `WM_LBUTTONUP` 누락으로 `my_dragged_node`가 고착되던 상태의 자동 복구(`VK_LBUTTON` 상태 재검증), 비가시/만료 팝업 메뉴 불변식 정리, 팝업 메뉴와 핀 사이 투명 브리지 영역(`mp_bridge_rect_px`)의 클릭 삼킴 방지 및 메뉴 바깥 클릭 시 즉시 닫힘·클릭 통과 처리를 적용했다.
+
+### v2.1.1
 
 - **멀티 창·듀얼 모니터 `Perm (App)` 노드 고정 개선**: Visual Studio의 떼어낸 문서 탭 등 동일 앱의 여러 창이 동시에 열려 있을 때 다른 창을 클릭해도 `Perm (App)` 노드가 임의로 옮겨가지 않고 원래 바인딩된 창에 고정되도록 개선했다(창이 닫혀 `DORMANT` 상태가 되었을 때만 새 창에 자동 복원).
 - **편집 중 브랜치 노드 충돌 및 팝업 오발 방지**:
@@ -250,7 +266,7 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 - Quick Warp (Cursor Teleportation & Direct Node Click Window Activation)
 - Node Macro (Multi-step mouse/keyboard macros with interactive `Wait For` pauses and smart dialog detection/return)
 - Permanent node profiles (Save/Load & automatic restoration for relaunched apps and scheduled sub-windows)
-- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.1.1 Test Preview)*
+- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.1.2 Test Preview)*
 - Asynchronous diagnostic file logging (5 MB rolling, 7-day retention), system tray residence, keyboard popup control, and Windows auto-start
 
 ---
@@ -322,9 +338,17 @@ Cycles a node's persistence and auto-restore behavior across three modes.
 - `Perm (App)`: Permanent app-wide node (matches `process + class` regardless of document title, e.g., MS Word main window).
 - `Perm (Title)`: Permanent title-matched node (restores on matching independent sub-windows/dialogs or specific titled windows).
 
+### Nodes (Show / Hide)
+
+Globally shows or hides all regional node pins on screen (default: `Show`). While hidden, `WARP TARGETS`, `MACROS`, and toggling `Nodes: Show` remain accessible via `Free Branch` or `Ctrl + Shift + M`.
+
 ### Ghost Line
 
 Shows or hides the connection line between a Regional Node and its Branch Node (default: `OFF`).
+
+### Free Branch
+
+Enables or disables the standalone **Free Branch** trailing node (sky-cyan ring) in windows or desktops without a bound regional node—or while `Nodes: Hide` is active (default: `ON`). Hovering opens the detached popup menu directly.
 
 ### Exit
 
@@ -339,7 +363,7 @@ Closes Mouse Moon.
 - `Ctrl + Shift + M`: Open popup menu at current cursor
 - `Ctrl + Shift + R`: Approve AI-recommended resume when auto-test is paused by user input
 - `Up` / `Down` in popup: Navigate menu items
-- `Left` / `Right` in popup: Adjust setting values (`Resp. Time`, `Satellite`, `Node`, `Ghost Line`)
+- `Left` / `Right` in popup: Adjust setting values (`Resp. Time`, `Satellite`, `Node`, `Nodes`, `Ghost Line`, `Free Branch`)
 - `Enter` / `ESC` in popup: Execute selected item / close popup (`ESC` also cancels a running macro)
 
 Note:
@@ -350,7 +374,15 @@ To completely exit the application, select **Exit** from the popup menu or the s
 
 ## Release Notes
 
-### v2.1.1 (Latest)
+### v2.1.2 (Latest)
+
+- **Macro Dialog Insert Mode for Unlinked Nodes**: Opening `Macro mgmt` from a node with no linked macro now starts with a fresh new macro draft instead of auto-selecting the first existing macro, preventing accidental overwrites (unused empty drafts are cleaned up automatically if switching to edit another macro).
+- **Alphabetical Macro Sorting**: Sorted macros alphabetically (case-insensitive) in both the popup menu's `MACROS` section and the `Macro mgmt` macro selector.
+- **Global Nodes Show/Hide Toggle**: Added `Nodes: Show / Hide` to `SYSTEM SETTINGS` (with click, `Enter`, and live `Left`/`Right` key toggling) to hide or show all regional pins on demand while keeping `WARP TARGETS` and `MACROS` accessible.
+- **Free Branch Node**: Added a standalone **Free Branch** trailing dot (sky-cyan ring) and `Free Branch: ON / OFF` toggle so users can open the popup menu even in windows or desktops without any regional node (or while nodes are hidden), complete with diagonal trailing, approach freeze, typing auto-hide with 90px wake-up, and taskbar avoidance.
+- **Intermittent Click-Lock Fix**: Added automatic recovery when a missed `WM_LBUTTONUP` leaves pin drag state (`my_dragged_node`) stuck, enforced open-menu visibility invariants so hidden/stale menus cannot swallow clicks, restricted popup click capture strictly to `mp_panel_rect_px` (excluding the invisible hover bridge `mp_bridge_rect_px`), and ensured clicking outside an open popup always closes it and passes the click through.
+
+### v2.1.1
 
 - **Multi-Window & Dual-Monitor `Perm (App)` Node Pinning**: Prevented `Perm (App)` nodes from jumping to another window of the same app (e.g., Visual Studio main window vs. detached floating document tabs across dual monitors) when switching focus; nodes now stay anchored to their bound window while it remains open and only rebind when transitioning from `DORMANT`.
 - **Editor-Friendly Branch Trailing & Popup Anti-Collision**:
