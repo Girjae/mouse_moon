@@ -34,7 +34,7 @@
 - Quick Warp (마우스 순간 이동 및 노드 직접 클릭 창 활성화)
 - Node Macro (다중 마우스/키보드 스텝, 인터랙티브 `Wait For` 대기 및 스마트 다이얼로그 감지·복귀)
 - 영구 노드 프로필 저장/열기, 앱 재실행 및 독립 서브 창 자동 복원(`DORMANT` 동적 바인딩)
-- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.1.2 테스트 기능)*
+- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.2.0 테스트 기능)*
 - 비동기 진단 파일 로깅(5 MB 롤링·7일 보관), 시스템 트레이 상주, 키보드 팝업 제어 및 Windows 자동 실행
 
 ---
@@ -98,14 +98,6 @@ Quick Warp 동작 방식을 설정한다.
 - ON: 브랜치 노드(마지막 작업 커서) 위치로 이동
 - OFF: 노드 기본 위치로 이동
 
-### Node (Temp / Perm)
-
-노드의 영구 저장 및 자동 복원 성격을 3단계로 전환한다.
-
-- `Temp`: 임시 노드(창 종료 시 삭제, 프로필 저장 제외)
-- `Perm (App)`: 영구 노드·앱 공통(`process + class` 기준, MS Word 등 문서 제목이 바뀌어도 자동 복원)
-- `Perm (Title)`: 영구 노드·창 제목 일치(`캡션` 다이얼로그 등 독립 서브 창이나 특정 창에 자동 복원)
-
 ### Nodes (Show / Hide)
 
 화면의 모든 지역 노드 핀과 브랜치 표시 여부를 한 번에 전환한다(기본값: `Show`). `Hide` 상태에서도 `Free Branch` 또는 `Ctrl + Shift + M` 팝업을 통해 `WARP TARGETS`, `MACROS`, `Nodes: Show` 복원을 계속 사용할 수 있다.
@@ -131,18 +123,30 @@ Mouse Moon을 종료한다.
 - `Ctrl + Shift + M`: 현재 커서 위치에 팝업 메뉴 표시
 - `Ctrl + Shift + R`: 자동 테스트 중 사용자 개입 일시정지 시 AI 추천 재개 승인
 - 팝업 메뉴 내 `↑` / `↓`: 항목 선택 이동
-- 팝업 메뉴 내 `←` / `→`: 설정 값 변경 (`Resp. Time`, `Satellite`, `Node`, `Nodes`, `Ghost Line`, `Free Branch`)
+- 팝업 메뉴 내 `←` / `→`: 설정 값 변경 (`Resp. Time`, `Satellite`, `Nodes`, `Ghost Line`, `Free Branch`)
 - 팝업 메뉴 내 `Enter` / `ESC`: 선택 항목 실행 / 팝업 닫기 (매크로 실행 중 `ESC`는 비상 정지)
 
 참고:
 
-프로그램 종료는 팝업 메뉴 또는 시스템 트레이 아이콘 우클릭 메뉴의 **Exit**를 선택한다. 프로필 저장/열기는 트레이 메뉴의 **Save Profile**, **Save Profile As...**, **Load Profile...** 을 사용하며, 관리자 권한으로 실행된 앱 위에서 사용하려면 **Restart as Admin**을 선택한다. 진단 상세 로그는 **Debug Log**, 내장 로컬 MCP 서버는 **MCP Server** 메뉴로 켜고 끌 수 있다.
+프로그램 종료는 팝업 메뉴 또는 시스템 트레이 아이콘 우클릭 메뉴의 **Exit**를 선택한다. 메인 창과 바탕화면 노드는 별도 저장 없이 기본 프로필(`mouse_moon_profile.json`)에 자동 저장되며, 자동 테스트용 프로필은 트레이의 **MCP Server** 섹션에 있는 **Export Test Profile...**, **Load Test Profile...** 으로 관리할 수 있다(자동 테스트 종료 시 기본 프로필로 자동 복귀). 관리자 권한으로 실행된 앱 위에서 사용하려면 **Restart as Admin**을 선택한다. 진단 상세 로그는 **Debug Log**, 내장 로컬 MCP 서버는 **MCP Server** 메뉴로 켜고 끌 수 있다.
 
 ---
 
 ## 변경 이력
 
-### v2.1.2 (Latest)
+### v2.2.0 (Latest)
+
+- **`Template ID` / `Instance ID (#1, #2)` 아키텍처 분리**:
+  - 영구 설계도(`node_template_t`, 고정 `template_id`)와 실행 중인 창별 노드(`regional_node_t`, 고유 `instance_id`)를 분리했다.
+  - Visual Studio 등 동일 앱 창을 2개 이상 실행하면 저장된 Template 위치로 각 창에 Instance가 자동 생성되며, 창이 2개 이상 열려 있을 때만 `#1`, `#2` 접미사를 표시한다(1개일 때는 번호 생략).
+  - 창 종료 시 마지막으로 닫힌 창의 최종 상대 위치를 Template에 기억해, 두 창을 종료 후 다시 실행해도 노드가 중복 누적되지 않고 마지막 1세트만 깔끔하게 복원된다. 떼어낸 문서 탭 등 `SUB_WINDOW` 노드는 창 종료 시 자동 삭제되며 매크로에 연결된 서브 다이얼로그만 `Title` 템플릿으로 자동 보존된다.
+  - 다중 창이 열려 있을 때 팝업의 `MACROS` 항목도 `▶ 매크로명 #1`, `▶ 매크로명 #2`로 구분 표시되어 Chrome 등 다른 앱에서도 무지개 리플로 대상 창을 확인하고 정확히 실행할 수 있다.
+- **저장 옵션 제거 및 기본 자동 저장 + Auto Test 프로필 분리**:
+  - 팝업 메뉴의 `Node: Temp / Perm` 전환과 트레이의 수동 `Save Profile`을 제거하고, 노드·매크로 변경 및 창 종료 시 기본 프로필(`mouse_moon_profile.json`)에 원자적 자동 저장되도록 단순화했다.
+  - 트레이 메뉴의 Auto Test 섹션(`MCP Server: ON/OFF` 아래)을 **`Export Test Profile...`**, **`Load Test Profile...`** 로 정리했고, `MCP Server: OFF`로 Auto Test를 종료하면 로드된 테스트 프로필에서 기본 프로필로 자동 복귀하도록 구현했다(API 동적 노드 및 테스트 프로필은 기본 프로필을 오염시키지 않도록 완전 격리).
+- **팝업 메뉴 `SYSTEM SETTINGS` 접기/펼치기 UI**: 기본 상태에서 `▸ SYSTEM SETTINGS`로 접혀 팝업 크기를 최소화하고, 클릭·`Enter` 또는 `←`/`→` 키로 팝업을 닫지 않고 즉시 펼치거나 접을 수 있도록 개선했다.
+
+### v2.1.2
 
 - **노드 미연결 매크로 신규 삽입 모드**: 특정 노드에서 `Macro mgmt`를 열었을 때 해당 노드에 연결된 매크로가 없으면 기존 첫 번째 매크로를 덮어쓰지 않고 신규 매크로 삽입 상태로 바로 시작하도록 개선했다(기존 매크로만 편집할 때 미사용 빈 초안은 자동 정리).
 - **팝업 메뉴 매크로 이름순 정렬**: 팝업 메뉴의 `MACROS` 목록과 `Macro mgmt` 콤보박스에서 매크로가 이름순(대소문자 무시)으로 정렬되어 표시되도록 변경했다.
@@ -266,7 +270,7 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 - Quick Warp (Cursor Teleportation & Direct Node Click Window Activation)
 - Node Macro (Multi-step mouse/keyboard macros with interactive `Wait For` pauses and smart dialog detection/return)
 - Permanent node profiles (Save/Load & automatic restoration for relaunched apps and scheduled sub-windows)
-- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.1.2 Test Preview)*
+- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.2.0 Test Preview)*
 - Asynchronous diagnostic file logging (5 MB rolling, 7-day retention), system tray residence, keyboard popup control, and Windows auto-start
 
 ---
@@ -330,14 +334,6 @@ Configures the destination of Quick Warp.
 - ON: Teleport to the Branch Node (last cursor) position.
 - OFF: Teleport to the Regional Node's original position.
 
-### Node (Temp / Perm)
-
-Cycles a node's persistence and auto-restore behavior across three modes.
-
-- `Temp`: Temporary node (removed when its window closes; excluded from profiles).
-- `Perm (App)`: Permanent app-wide node (matches `process + class` regardless of document title, e.g., MS Word main window).
-- `Perm (Title)`: Permanent title-matched node (restores on matching independent sub-windows/dialogs or specific titled windows).
-
 ### Nodes (Show / Hide)
 
 Globally shows or hides all regional node pins on screen (default: `Show`). While hidden, `WARP TARGETS`, `MACROS`, and toggling `Nodes: Show` remain accessible via `Free Branch` or `Ctrl + Shift + M`.
@@ -363,18 +359,30 @@ Closes Mouse Moon.
 - `Ctrl + Shift + M`: Open popup menu at current cursor
 - `Ctrl + Shift + R`: Approve AI-recommended resume when auto-test is paused by user input
 - `Up` / `Down` in popup: Navigate menu items
-- `Left` / `Right` in popup: Adjust setting values (`Resp. Time`, `Satellite`, `Node`, `Nodes`, `Ghost Line`, `Free Branch`)
+- `Left` / `Right` in popup: Adjust setting values (`Resp. Time`, `Satellite`, `Nodes`, `Ghost Line`, `Free Branch`)
 - `Enter` / `ESC` in popup: Execute selected item / close popup (`ESC` also cancels a running macro)
 
 Note:
 
-To completely exit the application, select **Exit** from the popup menu or the system tray icon's right-click menu. Use **Save Profile**, **Save Profile As...**, and **Load Profile...** from the tray menu to manage profiles. To interact with elevated (Administrator) applications, select **Restart as Admin** from the system tray menu. Toggle verbose diagnostics via **Debug Log** and the built-in local MCP endpoint via **MCP Server**.
+To completely exit the application, select **Exit** from the popup menu or the system tray icon's right-click menu. Main-window and desktop nodes auto-save to the default profile (`mouse_moon_profile.json`). For automated testing, use **Export Test Profile...** and **Load Test Profile...** under the **MCP Server** section in the tray menu (turning **MCP Server** OFF automatically restores your default profile). To interact with elevated (Administrator) applications, select **Restart as Admin** from the system tray menu. Toggle verbose diagnostics via **Debug Log** and the built-in local MCP endpoint via **MCP Server**.
 
 ---
 
 ## Release Notes
 
-### v2.1.2 (Latest)
+### v2.2.0 (Latest)
+
+- **`Template ID` / `Instance ID (#1, #2)` Architecture**:
+  - Separated persistent node blueprints (`node_template_t`, fixed `template_id`) from live per-window runtime nodes (`regional_node_t`, unique `instance_id`).
+  - Launching multiple windows of the same app (e.g., two Visual Studio windows) automatically spawns instances from the remembered Template on each window and displays `#1`, `#2` badges only when 2+ windows are open (omitted when only 1 window is open).
+  - Closing a window commits its final relative node positions to the Template (last-window-wins), preventing duplicate node pile-ups on relaunch; detached sub-windows (`SUB_WINDOW`) remain ephemeral on close unless promoted to a `Title` Template by a macro.
+  - Multi-instance macros automatically expand as `▶ Macro #1`, `▶ Macro #2` in the popup menu so users can visually confirm the target window via the rainbow ripple and execute directly even from another app such as Chrome.
+- **Simplified Auto-Save & Auto Test Profile Isolation**:
+  - Removed the `Node: Temp / Perm` popup toggle and manual tray `Save Profile` item—nodes and macros now auto-save atomically to `mouse_moon_profile.json` by default.
+  - Grouped **`Export Test Profile...`** and **`Load Test Profile...`** under the tray's `MCP Server` Auto Test section, automatically restoring the default user profile when `MCP Server` is turned OFF (while keeping API dynamic nodes and test profiles strictly isolated from auto-save).
+- **Collapsible `SYSTEM SETTINGS` in Popup Menu**: Collapsed `SYSTEM SETTINGS` to a compact `▸ SYSTEM SETTINGS` header row by default and allowed toggling expand/collapse in-place via click, `Enter`, or `Left`/`Right` arrow keys without closing the popup.
+
+### v2.1.2
 
 - **Macro Dialog Insert Mode for Unlinked Nodes**: Opening `Macro mgmt` from a node with no linked macro now starts with a fresh new macro draft instead of auto-selecting the first existing macro, preventing accidental overwrites (unused empty drafts are cleaned up automatically if switching to edit another macro).
 - **Alphabetical Macro Sorting**: Sorted macros alphabetically (case-insensitive) in both the popup menu's `MACROS` section and the `Macro mgmt` macro selector.
