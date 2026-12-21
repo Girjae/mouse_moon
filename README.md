@@ -34,7 +34,7 @@
 - Quick Warp (마우스 순간 이동 및 노드 직접 클릭 창 활성화)
 - Node Macro (다중 마우스/키보드 스텝, 인터랙티브 `Wait For` 대기 및 스마트 다이얼로그 감지·복귀)
 - 영구 노드 프로필 저장/열기, 앱 재실행 및 독립 서브 창 자동 복원(`DORMANT` 동적 바인딩)
-- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.2.0 테스트 기능)*
+- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.2.1 테스트 기능)*
 - 비동기 진단 파일 로깅(5 MB 롤링·7일 보관), 시스템 트레이 상주, 키보드 팝업 제어 및 Windows 자동 실행
 
 ---
@@ -134,7 +134,11 @@ Mouse Moon을 종료한다.
 
 ## 변경 이력
 
-### v2.2.0 (Latest)
+### v2.2.1 (Latest)
+
+- **노드 핀 드래그 이동 버그 수정**: `WH_MOUSE_LL` 저수준 훅이 `WM_LBUTTONDOWN`을 삼킨 상태에서는 Windows `GetAsyncKeyState(VK_LBUTTON)` 상태가 갱신되지 않아 `WM_MOUSEMOVE`에서 드래그가 즉시 취소되던 문제를 수정했다.
+
+### v2.2.0
 
 - **`Template ID` / `Instance ID (#1, #2)` 아키텍처 분리**:
   - 영구 설계도(`node_template_t`, 고정 `template_id`)와 실행 중인 창별 노드(`regional_node_t`, 고유 `instance_id`)를 분리했다.
@@ -270,7 +274,7 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 - Quick Warp (Cursor Teleportation & Direct Node Click Window Activation)
 - Node Macro (Multi-step mouse/keyboard macros with interactive `Wait For` pauses and smart dialog detection/return)
 - Permanent node profiles (Save/Load & automatic restoration for relaunched apps and scheduled sub-windows)
-- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.2.0 Test Preview)*
+- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.2.1 Test Preview)*
 - Asynchronous diagnostic file logging (5 MB rolling, 7-day retention), system tray residence, keyboard popup control, and Windows auto-start
 
 ---
@@ -370,7 +374,11 @@ To completely exit the application, select **Exit** from the popup menu or the s
 
 ## Release Notes
 
-### v2.2.0 (Latest)
+### v2.2.1 (Latest)
+
+- **Fixed Node Pin Drag Cancellation**: Removed the `GetAsyncKeyState(VK_LBUTTON)` check inside `WM_MOUSEMOVE` during active pin drags, which falsely cancelled drags immediately because Windows does not update the async key state for `WM_LBUTTONDOWN` events swallowed by `WH_MOUSE_LL`.
+
+### v2.2.0
 
 - **`Template ID` / `Instance ID (#1, #2)` Architecture**:
   - Separated persistent node blueprints (`node_template_t`, fixed `template_id`) from live per-window runtime nodes (`regional_node_t`, unique `instance_id`).
