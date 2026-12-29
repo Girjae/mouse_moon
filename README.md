@@ -34,7 +34,8 @@
 - Quick Warp (마우스 순간 이동 및 노드 직접 클릭 창 활성화)
 - Node Macro (다중 마우스/키보드 스텝, 인터랙티브 `Wait For` 대기 및 스마트 다이얼로그 감지·복귀)
 - 영구 노드 프로필 저장/열기, 앱 재실행 및 독립 서브 창 자동 복원(`DORMANT` 동적 바인딩)
-- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.2.1 테스트 기능)*
+- HUD 테마 시스템(트레이 우클릭 `Theme`: `Classic`/`Vivid`/`Rainbow` 노드별 다색/`Custom` 색상 다이얼로그 및 외부 `themes.json` 확장)
+- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.3.0 테스트 기능)*
 - 비동기 진단 파일 로깅(5 MB 롤링·7일 보관), 시스템 트레이 상주, 키보드 팝업 제어 및 Windows 자동 실행
 
 ---
@@ -134,7 +135,25 @@ Mouse Moon을 종료한다.
 
 ## 변경 이력
 
-### v2.2.1 (Latest)
+### v2.3.0 (Latest)
+
+- **HUD 테마 기능 추가 (`Theme`)**:
+  - 시스템 트레이 우클릭 메뉴에 `Theme` 서브메뉴를 추가해 거점 노드, 브랜치, 오픈 진행 링(선택 대기), 노드 이름·배지 색상을 실시간 전환할 수 있다.
+  - 내장 프리셋 **`Classic (클래식)`**, **`Vivid (선명)`**, 노드마다 서로 다른 고유 색상을 배정하는 **`Rainbow (다채로운)`** 8색 팔레트, 그리고 6개 색상 항목과 다크/라이트 분할 미리보기를 제공하는 **`Custom (사용자 지정)`** 다이얼로그를 추가했다(선택 상태 및 Custom 색상은 `mouse_moon_state.json`에 자동 저장).
+  - `shortcuts.json`과 동일한 방식으로 실행 폴더(또는 `%AppData%\MouseMoon\`)의 외부 `themes.json`으로 테마 프리셋을 자유롭게 확장할 수 있다(`High Contrast (고대비)`, `Pastel (파스텔)` 기본 포함).
+- **가려진 거점 노드 자동 숨김 (Occlusion)**:
+  - 앱 창 또는 바탕화면의 거점 노드가 다른 상위 창에 가려지면 화면 HUD에서 자동으로 숨기며, 상위 창에서 해당 위치를 클릭·호버해도 숨겨진 노드가 반응하지 않도록 실시간 클릭 재검증과 Z-Order 상하 판별을 적용했다(`WARP TARGETS` 목록 및 `MACROS` 텔레포트는 기존처럼 유지).
+- **거점 노드와 겹친 버튼 클릭 개선**:
+  - 핀 클릭·호버 히트 반경을 실제 핀 헤드 시각적 크기(`15px`)로 축소해 바늘 끝(앵커)의 버튼 클릭이 가로채지지 않게 했으며, 핀 헤드 위에서도 드래그(`5px` 초과 이동)가 아닌 단순 클릭은 아래 버튼으로 그대로 전달되도록 개선했다.
+- **타이핑 중 포그라운드 창 거점 노드 자동 숨김**:
+  - 채팅창·편집기 등에서 일반 키보드 입력이 시작되면 현재 타이핑 중인 포그라운드 창의 거점 노드만 일시 완전 숨김 처리해 입력 중인 글자가 가려지지 않게 했으며, 마우스 `90px` 이동·`1.5초` 타이핑 중단·창 전환 시 자동으로 복귀한다(다른 창의 노드는 유지).
+- **`.NET 10` 업그레이드**: `mouse_moon`, `mouse_moon_sandbox`, `mouse_moon_tests` 전체 솔루션을 `net10.0-windows10.0.19041.0`으로 업그레이드했다.
+
+### v2.2.2
+
+- **`Satellite: OFF` 원거리 자기 거점 복귀 지원**: `Satellite`가 `OFF`인 상태에서 커서(팝업 기준점)가 자신의 거점 노드로부터 일정 거리(`120px`) 밖에 있을 때 `WARP TARGETS` 목록에 자기 노드도 포함되도록 추가했고, 선택 시 거점 앵커 위치로 바로 복귀할 수 있도록 개선했다.
+
+### v2.2.1
 
 - **노드 핀 드래그 이동 버그 수정**: `WH_MOUSE_LL` 저수준 훅이 `WM_LBUTTONDOWN`을 삼킨 상태에서는 Windows `GetAsyncKeyState(VK_LBUTTON)` 상태가 갱신되지 않아 `WM_MOUSEMOVE`에서 드래그가 즉시 취소되던 문제를 수정했다.
 
@@ -274,7 +293,8 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 - Quick Warp (Cursor Teleportation & Direct Node Click Window Activation)
 - Node Macro (Multi-step mouse/keyboard macros with interactive `Wait For` pauses and smart dialog detection/return)
 - Permanent node profiles (Save/Load & automatic restoration for relaunched apps and scheduled sub-windows)
-- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.2.1 Test Preview)*
+- HUD Theme System (tray right-click `Theme`: built-in `Classic`, `Vivid`, per-node multi-color `Rainbow`, interactive `Custom` color dialog, and external `themes.json` presets)
+- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.3.0 Test Preview)*
 - Asynchronous diagnostic file logging (5 MB rolling, 7-day retention), system tray residence, keyboard popup control, and Windows auto-start
 
 ---
@@ -374,7 +394,25 @@ To completely exit the application, select **Exit** from the popup menu or the s
 
 ## Release Notes
 
-### v2.2.1 (Latest)
+### v2.3.0 (Latest)
+
+- **HUD Theme System (`Theme`)**:
+  - Added a `Theme` submenu to the system tray right-click menu to customize regional node pins, branches, open progress rings, and node label badges at runtime.
+  - Included built-in presets **`Classic`**, **`Vivid`**, per-node 8-color **`Rainbow`**, and an interactive **`Custom`** color dialog with 6 configurable color slots and a split Dark/Light live preview (persisted atomically in `mouse_moon_state.json`).
+  - Added external `themes.json` preset loading next to the executable (or in `%AppData%\MouseMoon\`, matching `shortcuts.json`) with default `High Contrast` and `Pastel` presets.
+- **Automatic Hiding of Occluded Regional Nodes**:
+  - Automatically hides app and desktop regional nodes from the HUD whenever another window covers their anchor or pin head, and blocks mouse clicks/hovers on upper windows from hitting hidden nodes via live click-time occlusion revalidation and Z-order comparison (while keeping them available in `WARP TARGETS` and `MACROS`).
+- **Button Click Pass-Through Under Regional Nodes**:
+  - Tightened pin click/hover hit radius to match the exact visual pin head radius (`15px`) so buttons at the needle anchor (`20px` below) receive clicks natively without interference, and replayed simple clicks (movement `<= 5px`) on the pin head through to underlying buttons while reserving `> 5px` movement for pin dragging.
+- **Auto-Hide Foreground Nodes While Typing**:
+  - Automatically hides regional nodes belonging to the active foreground window during keyboard typing so text inputs (e.g., chat prompts, editors) are never obstructed, automatically restoring them on `90px` mouse movement, `1.5s` typing idle, or window switch (leaving nodes on other windows visible).
+- **`.NET 10` Upgrade**: Upgraded `mouse_moon`, `mouse_moon_sandbox`, and `mouse_moon_tests` to `net10.0-windows10.0.19041.0`.
+
+### v2.2.2
+
+- **Self-Node Return Target When `Satellite: OFF`**: Included the owning regional node in `WARP TARGETS` (and enabled self-warp back to its anchor) whenever `Satellite` is `OFF` and the popup opens beyond `120px` from the regional node anchor.
+
+### v2.2.1
 
 - **Fixed Node Pin Drag Cancellation**: Removed the `GetAsyncKeyState(VK_LBUTTON)` check inside `WM_MOUSEMOVE` during active pin drags, which falsely cancelled drags immediately because Windows does not update the async key state for `WM_LBUTTONDOWN` events swallowed by `WH_MOUSE_LL`.
 

@@ -1,0 +1,43 @@
+{
+  "themes": [
+    {
+      "id": "high_contrast",
+      "name": "High Contrast (고대비)",
+      "pin_head_color": "#E6111827",
+      "pin_border_color": "#FFFFFF00",
+      "pin_perm_app_border_color": "#FF00FF66",
+      "pin_perm_title_border_color": "#FF00FFFF",
+      "pin_candidate_border_color": "#FFFF3B30",
+      "pin_needle_color": "#FFFFFF00",
+      "branch_color": "#F2FFFF00",
+      "free_branch_color": "#F200FFFF",
+      "free_branch_border_color": "#FF000000",
+      "branch_open_ring_color": "#FFFF3B30",
+      "pin_open_ring_color": "#FFFF3B30",
+      "label_text_color": "#FFFFFF00",
+      "label_bg_color": "#F2000000",
+      "action_badge_color": "#FFFF3B30",
+      "action_badge_border_color": "#FFFFFFFF"
+    },
+    {
+      "id": "pastel",
+      "name": "Pastel (파스텔)",
+      "pin_head_color": "#B8A5B4FC",
+      "pin_border_color": "#FFFDF2F8",
+      "pin_perm_app_border_color": "#FF86EFAC",
+      "pin_perm_title_border_color": "#FF93C5FD",
+      "pin_candidate_border_color": "#FFFDE047",
+      "pin_needle_color": "#FF94A3B8",
+      "branch_color": "#C8FDA4AF",
+      "free_branch_color": "#C8A5F3FC",
+      "free_branch_border_color": "#E6FFFFFF",
+      "branch_open_ring_color": "#E6C4B5FD",
+      "pin_open_ring_color": "#E6FDE68A",
+      "label_text_color": "#FF1E293B",
+      "label_bg_color": "#E0F8FAFC",
+      "action_badge_color": "#FFFBBF24",
+      "action_badge_border_color": "#FFFFFFFF"
+    }
+  ]
+}
+
