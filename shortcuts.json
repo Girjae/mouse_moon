@@ -1,6 +1,14 @@
 {
   "apps": [
     {
+      "name": "Common",
+      "processes": [],
+      "shortcuts": [
+        { "label": "Capture Window", "keys": "Alt+PrintScreen" },
+        { "label": "Capture Screen", "keys": "PrintScreen" }
+      ]
+    },
+    {
       "name": "Visual Studio",
       "processes": [ "devenv" ],
       "shortcuts": [

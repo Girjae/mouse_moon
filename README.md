@@ -35,7 +35,7 @@
 - Node Macro (다중 마우스/키보드 스텝, 인터랙티브 `Wait For` 대기 및 스마트 다이얼로그 감지·복귀)
 - 영구 노드 프로필 저장/열기, 앱 재실행 및 독립 서브 창 자동 복원(`DORMANT` 동적 바인딩)
 - HUD 테마 시스템(트레이 우클릭 `Theme`: `Classic`/`Vivid`/`Rainbow` 노드별 다색/`Custom` 색상 다이얼로그 및 외부 `themes.json` 확장)
-- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.3.0 테스트 기능)*
+- 내장 로컬 MCP 서버 기반 AI 자동 테스트 연동(세션·체크포인트 실행, 사용자 개입 일시정지/재개, 옵션형 화면 관측, Python 고속 러너 및 Tier 1~3 계층형 오라클) *(v2.3.1 테스트 기능)*
 - 비동기 진단 파일 로깅(5 MB 롤링·7일 보관), 시스템 트레이 상주, 키보드 팝업 제어 및 Windows 자동 실행
 
 ---
@@ -135,7 +135,16 @@ Mouse Moon을 종료한다.
 
 ## 변경 이력
 
-### v2.3.0 (Latest)
+### v2.3.1 (Latest)
+
+- **HUD 오버레이 `Topmost` Z-Order 자동 복구**: YouTube 전체화면 전환·브라우저·Windows 쉘 이벤트 등으로 오버레이 창(`Topmost="True"`)이 일반 앱 창 뒤로 밀려 거점 노드가 보이지 않던 문제를 수정했다. 50ms 창 동기화 루프와 노드 생성·텔레포트 직후에 `WS_EX_TOPMOST` 상실 또는 타 앱 창의 상위 침범을 감지해 `SetWindowPos(HWND_TOPMOST, SWP_NOACTIVATE)`로 포커스 방해 없이 즉시 최상단으로 복구한다(모달/트레이 메뉴·작업표시줄과의 충돌 및 쿨다운 방어 포함).
+- **오버레이·가림 진단 로그 보강**: 오버레이 Topmost 복구 발생 시 `[WARN]` 로그(`overlay_topmost_restored`)를 기록하고, `Debug Log: ON` 상태에서 노드의 `occluded` 가림 상태가 바뀔 때 원인 창(`anchor_hit_hwnd`, `anchor_hit_class`)을 `[DEBUG]` 로그로 남기도록 추가했다.
+- **`Alt + PrintScreen` 단축키 캡처 및 공용 프리셋 지원**: Windows가 `Print Screen` 계열 키를 `WM_KEYUP`으로만 전달해 키 조합 입력칸에 등록되지 않던 문제를 `PreviewKeyUp` 보완으로 해결했고, 공용 프리셋에 `Capture Window (Alt + PrintScreen)` / `Capture Screen (PrintScreen)`을 추가했다.
+- **매크로 `After Macro: Stay` 최종 위치 이동 보강**: `Stay` 정책 완료 시 같은 창 연속 `Key Combo` 스텝이나 인터랙티브 대기 이후에도 커서가 매크로 최종 동작 노드 위치로 확실히 이동·동기화되도록 개선했다.
+- **팝업 메뉴 `Clear Window Nodes` 추가**: `SYSTEM SETTINGS`의 `Delete All Nodes` 바로 위에 현재 선택된 노드의 창(또는 바탕화면)에 있는 모든 노드를 일괄 삭제하는 `Clear Window Nodes` 항목을 추가했다.
+- **트레이 아이콘 디자인 변경**: 기존 우상향 화살표 로고를 좌상향 마우스 커서와 우하단 꼬리 끝을 뒤따르는 작은 브랜치 점 형태로 변경했다.
+
+### v2.3.0
 
 - **HUD 테마 기능 추가 (`Theme`)**:
   - 시스템 트레이 우클릭 메뉴에 `Theme` 서브메뉴를 추가해 거점 노드, 브랜치, 오픈 진행 링(선택 대기), 노드 이름·배지 색상을 실시간 전환할 수 있다.
@@ -294,7 +303,7 @@ Users can freely drag and reposition nodes. When the cursor hovers over a Node o
 - Node Macro (Multi-step mouse/keyboard macros with interactive `Wait For` pauses and smart dialog detection/return)
 - Permanent node profiles (Save/Load & automatic restoration for relaunched apps and scheduled sub-windows)
 - HUD Theme System (tray right-click `Theme`: built-in `Classic`, `Vivid`, per-node multi-color `Rainbow`, interactive `Custom` color dialog, and external `themes.json` presets)
-- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.3.0 Test Preview)*
+- Built-in local MCP server for AI-assisted auto-testing (step/checkpoint sessions, user-interrupt pause/resume, optional visual observation, Python fast runner & Tier 1~3 tiered oracle) *(v2.3.1 Test Preview)*
 - Asynchronous diagnostic file logging (5 MB rolling, 7-day retention), system tray residence, keyboard popup control, and Windows auto-start
 
 ---
@@ -394,7 +403,16 @@ To completely exit the application, select **Exit** from the popup menu or the s
 
 ## Release Notes
 
-### v2.3.0 (Latest)
+### v2.3.1 (Latest)
+
+- **Automatic HUD Overlay `Topmost` Z-Order Recovery**: Fixed an issue where YouTube fullscreen transitions, browsers, or Windows shell events could demote the transparent HUD overlay behind regular application windows—making newly created and existing regional nodes invisible until tray right-click restored it. Added `overlay_z_order_guard_t` checks in the 50ms window sync loop as well as right after node creation and teleportation to restore `HWND_TOPMOST` via `SetWindowPos(..., SWP_NOACTIVATE)` without stealing focus (while skipping shell UI, own modals/tray menus, and rate-limiting repeated retries).
+- **Enhanced Overlay & Occlusion Diagnostic Logging**: Logged `[WARN]` entries (`overlay_topmost_restored`) whenever Topmost recovery triggers, and added `[DEBUG]` logs (`node_Sync_occlusion_state_`) recording the covering window handle and class name when `Debug Log: ON` is enabled.
+- **`Alt + PrintScreen` Shortcut Capture & Common Presets**: Added `PreviewKeyUp` handling in `Macro mgmt` so `Print Screen` / `Alt + PrintScreen` (which Windows delivers on key-up only) can be recorded directly, plus built-in Common presets for `Capture Window (Alt + PrintScreen)` and `Capture Screen (PrintScreen)`.
+- **Macro `After Macro: Stay` Final Position Alignment**: Ensured `Stay` moves and syncs the cursor to the macro's final step destination even after same-window `Key Combo` steps or interactive waits.
+- **Popup Menu `Clear Window Nodes`**: Added `Clear Window Nodes` right above `Delete All Nodes` in `SYSTEM SETTINGS` to delete all nodes belonging to the selected node's window (or desktop) in one step.
+- **Refreshed System Tray Icon**: Replaced the top-right arrow logo with a top-left mouse cursor accompanied by a small trailing branch dot at its tail.
+
+### v2.3.0
 
 - **HUD Theme System (`Theme`)**:
   - Added a `Theme` submenu to the system tray right-click menu to customize regional node pins, branches, open progress rings, and node label badges at runtime.
